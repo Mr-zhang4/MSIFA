@@ -66,6 +66,7 @@ class DataEmbedding(nn.Module):
     def __init__(
         self, feature_dim, embed_dim, lape_dim, adj_mx, drop=0.,
         add_time_in_day=False, add_day_in_week=False, device=torch.device('cpu'),
+        use_context_gate=False, context_dim=0, context_hidden_dim=32,
     ):
         super().__init__()
 
@@ -75,6 +76,11 @@ class DataEmbedding(nn.Module):
         self.device = device
         self.embed_dim = embed_dim
         self.feature_dim = feature_dim
+
+        self.use_context_gate = use_context_gate
+        self.context_dim = context_dim
+        self.context_hidden_dim = context_hidden_dim
+
         self.value_embedding = TokenEmbedding(feature_dim, embed_dim)
 
         self.position_encoding = PositionalEncoding(embed_dim)
@@ -85,20 +91,70 @@ class DataEmbedding(nn.Module):
             weekday_size = 7
             self.weekday_embedding = nn.Embedding(weekday_size, embed_dim)
         self.spatial_embedding = LaplacianPE(lape_dim, embed_dim)
+
+        if self.use_context_gate and self.context_dim > 0:
+            # Context Residual Adapter with LayerNorm
+            # Normalize multi-source context before MLP to reduce scale disturbance.
+            self.context_norm = nn.LayerNorm(self.context_dim)
+
+            self.context_mlp = nn.Sequential(
+                nn.Linear(self.context_dim, self.context_hidden_dim),
+                nn.GELU(),
+                nn.Linear(self.context_hidden_dim, embed_dim)
+            )
+
+            # Smaller initial residual strength to avoid disturbing short-term prediction.
+            self.context_alpha = nn.Parameter(torch.tensor(0.03))
+
         self.dropout = nn.Dropout(drop)
 
     def forward(self, x, lap_mx):
         origin_x = x
+        expected_min_dim = self.feature_dim
+        if self.add_time_in_day:
+            expected_min_dim += 1
+        if self.add_day_in_week:
+            expected_min_dim += 7
+        if self.use_context_gate and self.context_dim > 0:
+            expected_min_dim += self.context_dim
+
+        assert origin_x.size(-1) >= expected_min_dim, \
+            f"Input last dim {origin_x.size(-1)} < expected {expected_min_dim}"
         x = self.value_embedding(origin_x[:, :, :, :self.feature_dim])
         x += self.position_encoding(x)
+
         if self.add_time_in_day:
-            x += self.daytime_embedding((origin_x[:, :, :, self.feature_dim] * self.minute_size).round().long())
+            tod_idx = (origin_x[:, :, :, self.feature_dim] * self.minute_size).round().long()
+            tod_idx = torch.clamp(tod_idx, 0, self.minute_size - 1)
+            x += self.daytime_embedding(tod_idx)
+
         if self.add_day_in_week:
-            x += self.weekday_embedding(origin_x[:, :, :, self.feature_dim + 1: self.feature_dim + 8].argmax(dim=3))
+            dow_onehot = origin_x[:, :, :, self.feature_dim + 1: self.feature_dim + 8]
+            dow_idx = dow_onehot.argmax(dim=3)
+            dow_idx = torch.clamp(dow_idx, 0, 6)
+            x += self.weekday_embedding(dow_idx)
+
         x += self.spatial_embedding(lap_mx)
+
+        if self.use_context_gate and self.context_dim > 0:
+            ctx_start = self.feature_dim
+            if self.add_time_in_day:
+                ctx_start += 1
+            if self.add_day_in_week:
+                ctx_start += 7
+
+            context = origin_x[:, :, :, ctx_start:ctx_start + self.context_dim]
+            context = context.mean(dim=2, keepdim=True)
+
+            # Normalize context before residual injection.
+            context = self.context_norm(context)
+            context_emb = self.context_mlp(context)
+
+            # Global context residual adapter.
+            x = x + self.context_alpha * context_emb.expand(-1, -1, x.size(2), -1)
+
         x = self.dropout(x)
         return x
-
 
 class DropPath(nn.Module):
     def __init__(self, drop_prob=None):
@@ -344,6 +400,8 @@ class PDFormer(AbstractTrafficStateModel):
         self.output_window = config.get('output_window', 12)
         add_time_in_day = config.get("add_time_in_day", True)
         add_day_in_week = config.get("add_day_in_week", True)
+        self.add_time_in_day = add_time_in_day
+        self.add_day_in_week = add_day_in_week
         self.device = config.get('device', torch.device('cpu'))
         self.world_size = config.get('world_size', 1)
         self.huber_delta = config.get('huber_delta', 1)
@@ -384,10 +442,57 @@ class PDFormer(AbstractTrafficStateModel):
             TokenEmbedding(self.s_attn_size, self.embed_dim) for _ in range(self.output_dim)
         ])
 
+        self.use_context_gate = config.get('use_context_gate', False)
+        self.context_dim = config.get('context_dim', 0)
+        self.context_hidden_dim = config.get('context_hidden_dim', 32)
+
+        # Context fusion type:
+        #   "early": inject context into embedding, previous residual-adapter version
+        #   "late" : keep PDFormer backbone unchanged and add context only to final prediction
+        self.context_fusion_type = config.get('context_fusion_type', 'early')
+        self.use_early_context = self.use_context_gate and self.context_fusion_type == 'early'
+        self.use_late_context = self.use_context_gate and self.context_fusion_type == 'late'
+
+        # Multi-Graph Structural Prior Adapter.
+        # Innovation 2: explicitly inject road topology, dynamic DTW similarity,
+        # and self-conservative prior without changing PDFormer's attention blocks.
+        self.use_structural_prior = config.get('use_structural_prior', False)
+        self.structural_hops = int(config.get('structural_hops', 1))
+        self.structural_alpha_init = float(config.get('structural_alpha', 0.05))
+        self.structural_dtw_topk = int(config.get('structural_dtw_topk', 20))
+        self.structural_use_dtw = config.get('structural_use_dtw', True)
+        self.structural_use_topo = config.get('structural_use_topo', True)
+        self.structural_use_self = config.get('structural_use_self', True)
+
         self.enc_embed_layer = DataEmbedding(
             self.feature_dim - self.ext_dim, self.embed_dim, lape_dim, self.adj_mx, drop=drop,
             add_time_in_day=add_time_in_day, add_day_in_week=add_day_in_week, device=self.device,
+            use_context_gate=self.use_early_context, context_dim=self.context_dim,
+            context_hidden_dim=self.context_hidden_dim,
         )
+
+        if self.use_structural_prior:
+            struct_adj_stack, struct_graph_names = self._build_multi_graph_structural_adj(
+                self.adj_mx, self.dtw_matrix
+            )
+            self.register_buffer('struct_adj_stack', struct_adj_stack)
+            self.struct_graph_names = struct_graph_names
+
+            # Learnable fusion weights for multiple structural priors.
+            # softmax(struct_graph_logits) gives weights for A_topo, A_dtw, and A_self.
+            self.struct_graph_logits = nn.Parameter(
+                torch.zeros(len(struct_graph_names), dtype=torch.float32)
+            )
+
+            self.structural_norm = nn.LayerNorm(self.embed_dim)
+            self.structural_proj = nn.Sequential(
+                nn.Linear(self.embed_dim, self.embed_dim),
+                nn.GELU(),
+                nn.Linear(self.embed_dim, self.embed_dim),
+            )
+            self.structural_alpha = nn.Parameter(
+                torch.tensor(self.structural_alpha_init, dtype=torch.float32)
+            )
 
         enc_dpr = [x.item() for x in torch.linspace(0, drop_path, enc_depth)]
         self.encoder_blocks = nn.ModuleList([
@@ -411,6 +516,227 @@ class PDFormer(AbstractTrafficStateModel):
             in_channels=self.skip_dim, out_channels=self.output_dim, kernel_size=1, bias=True,
         )
 
+        # Late Context Adapter:
+        # It does not modify the embedding or encoder states.
+        # It only produces a small horizon-wise residual correction for the final prediction.
+        if self.use_late_context and self.context_dim > 0:
+            self.late_context_norm = nn.LayerNorm(self.context_dim)
+            self.late_context_encoder = nn.Sequential(
+                nn.Linear(self.input_window * self.context_dim, self.context_hidden_dim),
+                nn.GELU(),
+                nn.Linear(self.context_hidden_dim, self.context_hidden_dim),
+                nn.GELU(),
+            )
+            self.late_context_proj = nn.Linear(
+                self.context_hidden_dim, self.output_window * self.output_dim
+            )
+
+            # Small horizon-aware residual strength.
+            # Early horizons are weakly corrected; later horizons receive stronger context correction.
+            # These two values can be controlled in JSON config:
+            #   "late_context_alpha_start": 0.005,
+            #   "late_context_alpha_end": 0.05
+            late_context_alpha_start = config.get('late_context_alpha_start', 0.005)
+            late_context_alpha_end = config.get('late_context_alpha_end', 0.05)
+
+            horizon_alpha = torch.linspace(
+                late_context_alpha_start,
+                late_context_alpha_end,
+                self.output_window
+            ).view(1, self.output_window, 1, 1)
+
+            self.late_context_alpha = nn.Parameter(horizon_alpha)
+
+            # Near-zero initialization keeps the model close to baseline at the beginning.
+            nn.init.normal_(self.late_context_proj.weight, mean=0.0, std=1e-3)
+            nn.init.zeros_(self.late_context_proj.bias)
+
+    def _row_normalize_np(self, mat):
+        """Row-normalize a numpy matrix safely."""
+        row_sum = mat.sum(axis=1, keepdims=True)
+        row_sum[row_sum < 1e-6] = 1.0
+        return mat / row_sum
+
+    def _build_topology_adj(self, adj_mx):
+        """Build topology/distance-based structural prior from MadridCTX.rel.
+
+        The raw adj_mx may contain inf for disconnected node pairs.
+        Finite positive values are converted to similarity by Gaussian/RBF decay.
+        """
+        adj = np.array(adj_mx, dtype=np.float32)
+        finite_mask = np.isfinite(adj) & (adj > 0)
+
+        topo = np.zeros_like(adj, dtype=np.float32)
+
+        if finite_mask.any():
+            vals = adj[finite_mask]
+            scale = np.std(vals)
+            if not np.isfinite(scale) or scale < 1e-6:
+                scale = np.mean(vals)
+            if not np.isfinite(scale) or scale < 1e-6:
+                scale = 1.0
+
+            topo[finite_mask] = np.exp(-adj[finite_mask] / scale)
+
+        # Keep self-loop for numerical stability.
+        np.fill_diagonal(topo, 1.0)
+        topo = self._row_normalize_np(topo)
+
+        return topo
+
+    def _build_dtw_adj(self, dtw_matrix):
+        """Build dynamic-similarity structural prior from DTW matrix.
+
+        Smaller DTW distance means more similar historical traffic pattern.
+        We keep top-k most similar nodes for each node to avoid a fully dense graph.
+        """
+        if dtw_matrix is None:
+            return None
+
+        dtw = np.array(dtw_matrix, dtype=np.float32)
+        if dtw.ndim != 2 or dtw.shape[0] != dtw.shape[1]:
+            return None
+
+        n = dtw.shape[0]
+        dtw = np.where(np.isfinite(dtw), dtw, np.inf)
+
+        # Exclude self when constructing DTW graph; self graph is handled separately.
+        np.fill_diagonal(dtw, np.inf)
+
+        dtw_adj = np.zeros((n, n), dtype=np.float32)
+        topk = max(1, min(int(self.structural_dtw_topk), n - 1))
+
+        finite_vals = dtw[np.isfinite(dtw)]
+        if finite_vals.size == 0:
+            return None
+
+        sigma = np.std(finite_vals)
+        if not np.isfinite(sigma) or sigma < 1e-6:
+            sigma = np.mean(finite_vals)
+        if not np.isfinite(sigma) or sigma < 1e-6:
+            sigma = 1.0
+
+        for i in range(n):
+            row = dtw[i]
+            valid_idx = np.where(np.isfinite(row))[0]
+
+            if valid_idx.size == 0:
+                continue
+
+            # Select top-k nearest/similar nodes.
+            k = min(topk, valid_idx.size)
+            selected = valid_idx[np.argsort(row[valid_idx])[:k]]
+            dtw_adj[i, selected] = np.exp(-row[selected] / sigma)
+
+        dtw_adj = self._row_normalize_np(dtw_adj)
+        return dtw_adj
+
+    def _build_self_adj(self):
+        """Build identity/self-conservative structural prior."""
+        return np.eye(self.num_nodes, dtype=np.float32)
+
+    def _build_multi_graph_structural_adj(self, adj_mx, dtw_matrix):
+        """Build stacked structural-prior graphs.
+
+        Graphs:
+            A_topo: road topology/distance graph from .rel
+            A_dtw : dynamic similarity graph from DTW matrix
+            A_self: identity graph to prevent over-smoothing
+
+        Return:
+            struct_adj_stack: Tensor [G, N, N]
+            graph_names: list[str]
+        """
+        graph_list = []
+        graph_names = []
+
+        if self.structural_use_topo:
+            topo = self._build_topology_adj(adj_mx)
+            graph_list.append(topo)
+            graph_names.append('topo')
+
+        if self.structural_use_dtw:
+            dtw_adj = self._build_dtw_adj(dtw_matrix)
+            if dtw_adj is not None:
+                graph_list.append(dtw_adj)
+                graph_names.append('dtw')
+
+        if self.structural_use_self:
+            graph_list.append(self._build_self_adj())
+            graph_names.append('self')
+
+        if len(graph_list) == 0:
+            graph_list.append(self._build_self_adj())
+            graph_names.append('self')
+
+        stack = np.stack(graph_list, axis=0).astype(np.float32)
+
+        self._logger.info(
+            'Use Multi-Graph Structural Prior Adapter with graphs: {}'.format(graph_names)
+        )
+
+        return torch.tensor(stack, dtype=torch.float32, device=self.device), graph_names
+
+    def _apply_structural_prior(self, enc):
+        """Apply multi-graph structural residual adapter.
+
+        enc shape: [B, T, N, D]
+
+        The adapter learns softmax weights over multiple structural graphs,
+        performs graph diffusion over nodes, and injects the result as a small residual:
+            H' = H + beta * MLP( A_fused H )
+        """
+        if not self.use_structural_prior:
+            return enc
+
+        graph_weights = torch.softmax(self.struct_graph_logits, dim=0)
+        fused_adj = torch.sum(
+            graph_weights.view(-1, 1, 1) * self.struct_adj_stack,
+            dim=0
+        )  # [N, N]
+
+        z = enc
+        hops = max(1, int(self.structural_hops))
+
+        for _ in range(hops):
+            z = torch.einsum('ij,btjd->btid', fused_adj, z)
+
+        z = self.structural_norm(z)
+        z = self.structural_proj(z)
+
+        return enc + self.structural_alpha * z
+
+    def _extract_global_context(self, x):
+        """Extract global external context from raw input x.
+
+        x shape: [B, input_window, N, C_total]
+        With current MadridCTX:
+            traffic feature: 1
+            time_in_day: 1
+            day_in_week: 7
+            external context starts at channel 9
+        """
+        base_feature_dim = self.feature_dim - self.ext_dim
+
+        ctx_start = base_feature_dim
+        if self.add_time_in_day:
+            ctx_start += 1
+        if self.add_day_in_week:
+            ctx_start += 7
+
+        context = x[:, :, :, ctx_start:ctx_start + self.context_dim]
+
+        if context.size(-1) != self.context_dim:
+            raise ValueError(
+                f"Context dim mismatch: expected {self.context_dim}, "
+                f"but got {context.size(-1)}. "
+                f"ctx_start={ctx_start}, x.shape={x.shape}"
+            )
+
+        # External context is global; average over nodes to avoid node-wise noise.
+        context = context.mean(dim=2)  # [B, T, context_dim]
+        return context
+
     def forward(self, batch, lap_mx=None):
         x = batch['X']
         T =  x.shape[1]
@@ -433,6 +759,10 @@ class PDFormer(AbstractTrafficStateModel):
         pattern_keys = torch.cat(pattern_key_list, dim=-1)
 
         enc = self.enc_embed_layer(x, lap_mx)
+
+        # Innovation 2: explicit graph structural prior residual.
+        enc = self._apply_structural_prior(enc)
+
         skip = 0
         for i, encoder_block in enumerate(self.encoder_blocks):
             enc = encoder_block(enc, x_patterns, pattern_keys, self.geo_mask, self.sem_mask)
@@ -440,7 +770,23 @@ class PDFormer(AbstractTrafficStateModel):
 
         skip = self.end_conv1(F.relu(skip.permute(0, 3, 2, 1)))
         skip = self.end_conv2(F.relu(skip.permute(0, 3, 2, 1)))
-        return skip.permute(0, 3, 2, 1)
+        out = skip.permute(0, 3, 2, 1)  # [B, output_window, N, output_dim]
+
+        if self.use_late_context and self.context_dim > 0:
+            context = self._extract_global_context(batch['X'])  # [B, input_window, context_dim]
+            context = self.late_context_norm(context)
+            context = context.reshape(context.size(0), -1)
+
+            delta = self.late_context_encoder(context)
+            delta = self.late_context_proj(delta)
+            delta = delta.view(
+                delta.size(0), self.output_window, 1, self.output_dim
+            )
+
+            # Broadcast the same global context correction to all nodes.
+            out = out + self.late_context_alpha * delta
+
+        return out
 
     def get_loss_func(self, set_loss):
         if set_loss.lower() not in ['mae', 'mse', 'rmse', 'mape', 'logcosh', 'huber', 'quantile', 'masked_mae',
@@ -502,3 +848,4 @@ class PDFormer(AbstractTrafficStateModel):
 
     def predict(self, batch, lap_mx=None):
         return self.forward(batch, lap_mx)
+

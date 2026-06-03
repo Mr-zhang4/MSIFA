@@ -1,0 +1,411 @@
+
+====================================================================================================
+FINAL DATASET INTEGRITY CHECK
+====================================================================================================
+Project root: /home/zhangqun/PDFormer
+
+====================================================================================================
+RAW DATASET CHECK: MadridCTX
+====================================================================================================
+[PASS] Exists: /home/zhangqun/PDFormer/raw_data/MadridCTX
+[PASS] Exists: /home/zhangqun/PDFormer/raw_data/MadridCTX/MadridCTX.dyna
+[PASS] Exists: /home/zhangqun/PDFormer/raw_data/MadridCTX/MadridCTX.ext
+[PASS] Exists: /home/zhangqun/PDFormer/raw_data/MadridCTX/MadridCTX.geo
+[PASS] Exists: /home/zhangqun/PDFormer/raw_data/MadridCTX/MadridCTX.rel
+[PASS] Exists: /home/zhangqun/PDFormer/raw_data/MadridCTX/config.json
+[PASS] Exists: /home/zhangqun/PDFormer/MadridCTX.json
+[PASS] Exists: /home/zhangqun/PDFormer/MadridCTX.npy
+
+--- GEO CHECK ---
+geo shape: (300, 4)
+unique geo_id: 300
+[PASS] node count matches expected: 300
+[PASS] geo_id is continuous from 0 to N-1
+
+--- DYNA BASIC CHECK ---
+dyna columns: ['dyna_id', 'type', 'time', 'entity_id', 'traffic_intensity']
+[PASS] dyna has column: dyna_id
+[PASS] dyna has column: type
+[PASS] dyna has column: time
+[PASS] dyna has column: entity_id
+[PASS] dyna has column: traffic_intensity
+dyna rows: 3729600
+dyna unique times: 12432
+dyna unique entities: 300
+[PASS] dyna rows = unique_times * nodes = 3729600
+[PASS] dyna entity count matches geo node count
+dyna most common interval: 0 days 01:00:00
+[PASS] dyna time interval matches expected: 0 days 01:00:00
+[PASS] dyna time interval is continuous and uniform
+
+--- EXT CHECK ---
+ext shape: (12432, 9)
+ext columns: ['ext_id', 'time', 'wind', 'temperature', 'precipitation', 'is_holiday', 'is_saturday', 'is_sunday', 'is_working_day']
+[PASS] ext has column: ext_id
+[PASS] ext has column: time
+[PASS] ext has column: wind
+[PASS] ext has column: temperature
+[PASS] ext has column: precipitation
+[PASS] ext has column: is_holiday
+[PASS] ext has column: is_saturday
+[PASS] ext has column: is_sunday
+[PASS] ext has column: is_working_day
+[PASS] ext rows match dyna unique times
+[PASS] ext time is unique
+[PASS] ext times exactly match dyna unique times
+[PASS] ext has no NaN in required columns
+[PASS] ext_id is continuous from 0 to T-1
+calendar mean: {'is_holiday': 0.032818532818532815, 'is_saturday': 0.14285714285714285, 'is_sunday': 0.14285714285714285, 'is_working_day': 0.6814671814671814}
+calendar mismatch UTC: saturday=0, sunday=0, working_day=0
+[PASS] is_saturday matches UTC timestamp
+[PASS] is_sunday matches UTC timestamp
+[PASS] is_working_day matches UTC timestamp and is_holiday
+
+Weather/context summary:
+                 count      mean       std  min   25%   50%   75%   max
+wind           12432.0  1.395888  0.541781  0.0  0.94  1.41  1.69  2.48
+temperature    12432.0  4.826448  2.372625  0.0  2.90  4.70  6.20  9.50
+precipitation  12432.0  0.298649  1.152825  0.0  0.00  0.00  0.00  5.50
+[WARN] MadridCTX weather is from original MTD-provided contextual attributes; do not describe it as newly collected hourly raw meteorology unless rebuilt separately.
+
+--- REL CHECK ---
+rel shape: (17106, 5)
+rel columns: ['rel_id', 'type', 'origin_id', 'destination_id', 'weight']
+[PASS] rel origin/destination ids are within [0, N-1]
+
+--- RAW CONFIG CHECK ---
+[PASS] config data_col includes traffic_intensity
+[PASS] MadridCTX config ext_col matches expected 7 context columns
+[PASS] config time_intervals matches expected
+
+--- ROOT JSON CHECK ---
+[PASS] root json input/output window = 12/12
+[PASS] root json load_external = true
+[PASS] root json context_dim = 7
+use_context_gate: False
+use_structural_prior: True
+
+--- ROOT NPY CHECK ---
+root npy shape: (300, 300), dtype=float32, min=0.0, max=1.0, nonzero=89700, nan=0
+[PASS] root npy shape matches node count
+[PASS] root npy has no NaN
+
+====================================================================================================
+RAW DATASET CHECK: PeMS04
+====================================================================================================
+[PASS] Exists: /home/zhangqun/PDFormer/raw_data/PeMS04
+[PASS] Exists: /home/zhangqun/PDFormer/raw_data/PeMS04/PeMS04.dyna
+[PASS] Exists: /home/zhangqun/PDFormer/raw_data/PeMS04/PeMS04.ext
+[PASS] Exists: /home/zhangqun/PDFormer/raw_data/PeMS04/PeMS04.geo
+[PASS] Exists: /home/zhangqun/PDFormer/raw_data/PeMS04/PeMS04.rel
+[PASS] Exists: /home/zhangqun/PDFormer/raw_data/PeMS04/config.json
+[PASS] Exists: /home/zhangqun/PDFormer/PeMS04.json
+[PASS] Exists: /home/zhangqun/PDFormer/PeMS04.npy
+
+--- GEO CHECK ---
+geo shape: (307, 3)
+unique geo_id: 307
+[PASS] node count matches expected: 307
+[PASS] geo_id is continuous from 0 to N-1
+
+--- DYNA BASIC CHECK ---
+dyna columns: ['dyna_id', 'type', 'time', 'entity_id', 'traffic_flow', 'traffic_occupancy', 'traffic_speed']
+[PASS] dyna has column: dyna_id
+[PASS] dyna has column: type
+[PASS] dyna has column: time
+[PASS] dyna has column: entity_id
+[PASS] dyna has column: traffic_flow
+dyna rows: 5216544
+dyna unique times: 16992
+dyna unique entities: 307
+[PASS] dyna rows = unique_times * nodes = 5216544
+[PASS] dyna entity count matches geo node count
+dyna most common interval: 0 days 00:05:00
+[PASS] dyna time interval matches expected: 0 days 00:05:00
+[PASS] dyna time interval is continuous and uniform
+
+--- EXT CHECK ---
+ext shape: (16992, 9)
+ext columns: ['ext_id', 'time', 'wind', 'temperature', 'precipitation', 'is_holiday', 'is_saturday', 'is_sunday', 'is_working_day']
+[PASS] ext has column: ext_id
+[PASS] ext has column: time
+[PASS] ext has column: wind
+[PASS] ext has column: temperature
+[PASS] ext has column: precipitation
+[PASS] ext has column: is_holiday
+[PASS] ext has column: is_saturday
+[PASS] ext has column: is_sunday
+[PASS] ext has column: is_working_day
+[PASS] ext rows match dyna unique times
+[PASS] ext time is unique
+[PASS] ext times exactly match dyna unique times
+[PASS] ext has no NaN in required columns
+[PASS] ext_id is continuous from 0 to T-1
+calendar mean: {'is_holiday': 0.05084745762711865, 'is_saturday': 0.13559322033898305, 'is_sunday': 0.14124293785310735, 'is_working_day': 0.672316384180791}
+calendar mismatch UTC: saturday=1536, sunday=1632, working_day=1632
+[FAIL] is_saturday mismatch with UTC timestamp
+[FAIL] is_sunday mismatch with UTC timestamp
+[FAIL] is_working_day mismatch with UTC timestamp and is_holiday
+
+Weather/context summary:
+                 count       mean       std  min    25%   50%     75%   max
+wind           16992.0  12.875918  7.525216  0.5  7.400  11.3  17.300  41.7
+temperature    16992.0  11.164054  2.762086  4.1  9.375  11.0  12.725  22.0
+precipitation  16992.0   0.084251  0.398064  0.0  0.000   0.0   0.000   5.1
+
+--- REL CHECK ---
+rel shape: (340, 5)
+rel columns: ['rel_id', 'type', 'origin_id', 'destination_id', 'cost']
+[PASS] rel origin/destination ids are within [0, N-1]
+
+--- RAW CONFIG CHECK ---
+[PASS] config data_col includes traffic_flow
+[PASS] config time_intervals matches expected
+
+--- ROOT JSON CHECK ---
+[PASS] root json input/output window = 12/12
+[PASS] root json load_external = true
+[PASS] root json context_dim = 7
+use_context_gate: False
+use_structural_prior: True
+
+--- ROOT NPY CHECK ---
+root npy shape: (307, 307), dtype=float32, min=0.0, max=511.0, nonzero=93942, nan=0
+[PASS] root npy shape matches node count
+[PASS] root npy has no NaN
+
+====================================================================================================
+RAW DATASET CHECK: PeMS07
+====================================================================================================
+[PASS] Exists: /home/zhangqun/PDFormer/raw_data/PeMS07
+[PASS] Exists: /home/zhangqun/PDFormer/raw_data/PeMS07/PeMS07.dyna
+[PASS] Exists: /home/zhangqun/PDFormer/raw_data/PeMS07/PeMS07.ext
+[PASS] Exists: /home/zhangqun/PDFormer/raw_data/PeMS07/PeMS07.geo
+[PASS] Exists: /home/zhangqun/PDFormer/raw_data/PeMS07/PeMS07.rel
+[PASS] Exists: /home/zhangqun/PDFormer/raw_data/PeMS07/config.json
+[PASS] Exists: /home/zhangqun/PDFormer/PeMS07.json
+[WARN] Missing optional file: /home/zhangqun/PDFormer/PeMS07.npy
+
+--- GEO CHECK ---
+geo shape: (883, 3)
+unique geo_id: 883
+[PASS] node count matches expected: 883
+[PASS] geo_id is continuous from 0 to N-1
+
+--- DYNA BASIC CHECK ---
+dyna columns: ['dyna_id', 'type', 'time', 'entity_id', 'traffic_flow']
+[PASS] dyna has column: dyna_id
+[PASS] dyna has column: type
+[PASS] dyna has column: time
+[PASS] dyna has column: entity_id
+[PASS] dyna has column: traffic_flow
+dyna rows: 24921792
+dyna unique times: 28224
+dyna unique entities: 883
+[PASS] dyna rows = unique_times * nodes = 24921792
+[PASS] dyna entity count matches geo node count
+dyna most common interval: 0 days 00:05:00
+[PASS] dyna time interval matches expected: 0 days 00:05:00
+[PASS] dyna time interval is continuous and uniform
+
+--- EXT CHECK ---
+ext shape: (28224, 9)
+ext columns: ['ext_id', 'time', 'wind', 'temperature', 'precipitation', 'is_holiday', 'is_saturday', 'is_sunday', 'is_working_day']
+[PASS] ext has column: ext_id
+[PASS] ext has column: time
+[PASS] ext has column: wind
+[PASS] ext has column: temperature
+[PASS] ext has column: precipitation
+[PASS] ext has column: is_holiday
+[PASS] ext has column: is_saturday
+[PASS] ext has column: is_sunday
+[PASS] ext has column: is_working_day
+[PASS] ext rows match dyna unique times
+[PASS] ext time is unique
+[PASS] ext times exactly match dyna unique times
+[PASS] ext has no NaN in required columns
+[PASS] ext_id is continuous from 0 to T-1
+calendar mean: {'is_holiday': 0.02040816326530612, 'is_saturday': 0.14285714285714285, 'is_sunday': 0.14285714285714285, 'is_working_day': 0.6938775510204082}
+calendar mismatch UTC: saturday=2352, sunday=2352, working_day=2352
+[FAIL] is_saturday mismatch with UTC timestamp
+[FAIL] is_sunday mismatch with UTC timestamp
+[FAIL] is_working_day mismatch with UTC timestamp and is_holiday
+
+Weather/context summary:
+                 count       mean       std  min   25%   50%   75%   max
+wind           28224.0   8.527126  5.270897  0.0   4.1   7.4  12.7  27.4
+temperature    28224.0  21.357355  5.527852  8.1  17.0  20.2  25.4  38.2
+precipitation  28224.0   0.006548  0.078571  0.0   0.0   0.0   0.0   2.4
+
+--- REL CHECK ---
+rel shape: (866, 5)
+rel columns: ['rel_id', 'type', 'origin_id', 'destination_id', 'cost']
+[PASS] rel origin/destination ids are within [0, N-1]
+
+--- RAW CONFIG CHECK ---
+[PASS] config data_col includes traffic_flow
+[PASS] config time_intervals matches expected
+
+--- ROOT JSON CHECK ---
+[PASS] root json input/output window = 12/12
+[PASS] root json load_external = true
+[PASS] root json context_dim = 7
+use_context_gate: True
+use_structural_prior: True
+
+--- ROOT NPY CHECK ---
+[WARN] PeMS07.npy missing. If MGSP relies on .rel only, okay; if external baseline needs adj.npy, use baseline_data/adj.npy or generate root npy.
+
+====================================================================================================
+RAW DATASET CHECK: PeMS08
+====================================================================================================
+[PASS] Exists: /home/zhangqun/PDFormer/raw_data/PeMS08
+[PASS] Exists: /home/zhangqun/PDFormer/raw_data/PeMS08/PeMS08.dyna
+[PASS] Exists: /home/zhangqun/PDFormer/raw_data/PeMS08/PeMS08.ext
+[PASS] Exists: /home/zhangqun/PDFormer/raw_data/PeMS08/PeMS08.geo
+[PASS] Exists: /home/zhangqun/PDFormer/raw_data/PeMS08/PeMS08.rel
+[PASS] Exists: /home/zhangqun/PDFormer/raw_data/PeMS08/config.json
+[PASS] Exists: /home/zhangqun/PDFormer/PeMS08.json
+[WARN] Missing optional file: /home/zhangqun/PDFormer/PeMS08.npy
+
+--- GEO CHECK ---
+geo shape: (170, 3)
+unique geo_id: 170
+[PASS] node count matches expected: 170
+[PASS] geo_id is continuous from 0 to N-1
+
+--- DYNA BASIC CHECK ---
+dyna columns: ['dyna_id', 'type', 'time', 'entity_id', 'traffic_flow', 'traffic_occupancy', 'traffic_speed']
+[PASS] dyna has column: dyna_id
+[PASS] dyna has column: type
+[PASS] dyna has column: time
+[PASS] dyna has column: entity_id
+[PASS] dyna has column: traffic_flow
+dyna rows: 3035520
+dyna unique times: 17856
+dyna unique entities: 170
+[PASS] dyna rows = unique_times * nodes = 3035520
+[PASS] dyna entity count matches geo node count
+dyna most common interval: 0 days 00:05:00
+[PASS] dyna time interval matches expected: 0 days 00:05:00
+[PASS] dyna time interval is continuous and uniform
+
+--- EXT CHECK ---
+ext shape: (17856, 9)
+ext columns: ['ext_id', 'time', 'wind', 'temperature', 'precipitation', 'is_holiday', 'is_saturday', 'is_sunday', 'is_working_day']
+[PASS] ext has column: ext_id
+[PASS] ext has column: time
+[PASS] ext has column: wind
+[PASS] ext has column: temperature
+[PASS] ext has column: precipitation
+[PASS] ext has column: is_holiday
+[PASS] ext has column: is_saturday
+[PASS] ext has column: is_sunday
+[PASS] ext has column: is_working_day
+[PASS] ext rows match dyna unique times
+[PASS] ext time is unique
+[PASS] ext times exactly match dyna unique times
+[PASS] ext has no NaN in required columns
+[PASS] ext_id is continuous from 0 to T-1
+calendar mean: {'is_holiday': 0.016129032258064516, 'is_saturday': 0.14516129032258066, 'is_sunday': 0.14516129032258066, 'is_working_day': 0.6935483870967742}
+calendar mismatch UTC: saturday=1512, sunday=1512, working_day=1512
+[FAIL] is_saturday mismatch with UTC timestamp
+[FAIL] is_sunday mismatch with UTC timestamp
+[FAIL] is_working_day mismatch with UTC timestamp and is_holiday
+
+Weather/context summary:
+                 count       mean       std   min   25%   50%     75%   max
+wind           17856.0   5.788172  3.985793   0.0   2.3   4.5   9.700  14.7
+temperature    17856.0  27.210081  5.675765  16.1  22.5  26.7  31.825  41.4
+precipitation  17856.0   0.001277  0.023007   0.0   0.0   0.0   0.000   0.7
+
+--- REL CHECK ---
+rel shape: (277, 5)
+rel columns: ['rel_id', 'type', 'origin_id', 'destination_id', 'cost']
+[PASS] rel origin/destination ids are within [0, N-1]
+
+--- RAW CONFIG CHECK ---
+[PASS] config data_col includes traffic_flow
+[PASS] config time_intervals matches expected
+
+--- ROOT JSON CHECK ---
+[PASS] root json input/output window = 12/12
+[PASS] root json load_external = true
+[PASS] root json context_dim = 7
+use_context_gate: True
+use_structural_prior: True
+
+--- ROOT NPY CHECK ---
+[WARN] PeMS08.npy missing. If MGSP relies on .rel only, okay; if external baseline needs adj.npy, use baseline_data/adj.npy or generate root npy.
+
+====================================================================================================
+BASELINE_DATA CHECK: MadridCTX
+====================================================================================================
+[PASS] Exists: /home/zhangqun/PDFormer/baseline_data/MadridCTX/data.npz
+[PASS] Exists: /home/zhangqun/PDFormer/baseline_data/MadridCTX/adj.npy
+[PASS] Exists: /home/zhangqun/PDFormer/baseline_data/MadridCTX/ext.npy
+[PASS] Exists: /home/zhangqun/PDFormer/baseline_data/MadridCTX/meta.json
+data shape: (12432, 300, 1), dtype=float32, min=0.0, max=25734.0, nan=0
+[PASS] baseline data shape is [T, N, 1] and N matches
+[PASS] baseline data has no NaN
+adj shape: (300, 300), dtype=float32, min=0.0, max=0.9999784231185913, nonzero=17106, nan=0
+[PASS] baseline adj shape matches nodes
+ext shape: (12432, 7), dtype=float32, min=[0. 0. 0. 0. 0. 0. 0.], max=[2.48 9.5  5.5  1.   1.   1.   1.  ], nan=0
+[PASS] baseline ext shape is [T, 7]
+meta: {'dataset': 'MadridCTX', 'num_nodes': 300, 'num_timesteps': 12432, 'data_shape': [12432, 300, 1], 'input_window': 12, 'output_window': 12, 'train_rate': 0.6, 'val_rate': 0.2, 'test_rate': 0.2, 'data_col': 'traffic_intensity', 'time_interval': 3600, 'ext_cols': ['wind', 'temperature', 'precipitation', 'is_holiday', 'is_saturday', 'is_sunday', 'is_working_day']}
+
+====================================================================================================
+BASELINE_DATA CHECK: PeMS04
+====================================================================================================
+[PASS] Exists: /home/zhangqun/PDFormer/baseline_data/PeMS04/data.npz
+[PASS] Exists: /home/zhangqun/PDFormer/baseline_data/PeMS04/adj.npy
+[PASS] Exists: /home/zhangqun/PDFormer/baseline_data/PeMS04/ext.npy
+[PASS] Exists: /home/zhangqun/PDFormer/baseline_data/PeMS04/meta.json
+data shape: (16992, 307, 1), dtype=float32, min=0.0, max=919.0, nan=0
+[PASS] baseline data shape is [T, N, 1] and N matches
+[PASS] baseline data has no NaN
+adj shape: (307, 307), dtype=float32, min=0.0, max=2712.10009765625, nonzero=340, nan=0
+[PASS] baseline adj shape matches nodes
+ext shape: (16992, 7), dtype=float32, min=[0.5 4.1 0.  0.  0.  0.  0. ], max=[41.7 22.   5.1  1.   1.   1.   1. ], nan=0
+[PASS] baseline ext shape is [T, 7]
+meta: {'dataset': 'PeMS04', 'num_nodes': 307, 'num_timesteps': 16992, 'data_shape': [16992, 307, 1], 'input_window': 12, 'output_window': 12, 'train_rate': 0.6, 'val_rate': 0.2, 'test_rate': 0.2, 'data_col': 'traffic_flow', 'time_interval': 300, 'ext_cols': ['wind', 'temperature', 'precipitation', 'is_holiday', 'is_saturday', 'is_sunday', 'is_working_day']}
+
+====================================================================================================
+BASELINE_DATA CHECK: PeMS07
+====================================================================================================
+[PASS] Exists: /home/zhangqun/PDFormer/baseline_data/PeMS07/data.npz
+[PASS] Exists: /home/zhangqun/PDFormer/baseline_data/PeMS07/adj.npy
+[PASS] Exists: /home/zhangqun/PDFormer/baseline_data/PeMS07/ext.npy
+[PASS] Exists: /home/zhangqun/PDFormer/baseline_data/PeMS07/meta.json
+data shape: (28224, 883, 1), dtype=float32, min=0.0, max=1498.0, nan=0
+[PASS] baseline data shape is [T, N, 1] and N matches
+[PASS] baseline data has no NaN
+adj shape: (883, 883), dtype=float32, min=0.0, max=20.538999557495117, nonzero=866, nan=0
+[PASS] baseline adj shape matches nodes
+ext shape: (28224, 7), dtype=float32, min=[0.  8.1 0.  0.  0.  0.  0. ], max=[27.4 38.2  2.4  1.   1.   1.   1. ], nan=0
+[PASS] baseline ext shape is [T, 7]
+meta: {'dataset': 'PeMS07', 'num_nodes': 883, 'num_timesteps': 28224, 'data_shape': [28224, 883, 1], 'input_window': 12, 'output_window': 12, 'train_rate': 0.6, 'val_rate': 0.2, 'test_rate': 0.2, 'data_col': 'traffic_flow', 'time_interval': 300, 'ext_cols': ['wind', 'temperature', 'precipitation', 'is_holiday', 'is_saturday', 'is_sunday', 'is_working_day']}
+
+====================================================================================================
+BASELINE_DATA CHECK: PeMS08
+====================================================================================================
+[PASS] Exists: /home/zhangqun/PDFormer/baseline_data/PeMS08/data.npz
+[PASS] Exists: /home/zhangqun/PDFormer/baseline_data/PeMS08/adj.npy
+[PASS] Exists: /home/zhangqun/PDFormer/baseline_data/PeMS08/ext.npy
+[PASS] Exists: /home/zhangqun/PDFormer/baseline_data/PeMS08/meta.json
+data shape: (17856, 170, 1), dtype=float32, min=0.0, max=1147.0, nan=0
+[PASS] baseline data shape is [T, N, 1] and N matches
+[PASS] baseline data has no NaN
+adj shape: (170, 170), dtype=float32, min=0.0, max=3274.39990234375, nonzero=277, nan=0
+[PASS] baseline adj shape matches nodes
+ext shape: (17856, 7), dtype=float32, min=[ 0.  16.1  0.   0.   0.   0.   0. ], max=[14.7 41.4  0.7  1.   1.   1.   1. ], nan=0
+[PASS] baseline ext shape is [T, 7]
+meta: {'dataset': 'PeMS08', 'num_nodes': 170, 'num_timesteps': 17856, 'data_shape': [17856, 170, 1], 'input_window': 12, 'output_window': 12, 'train_rate': 0.6, 'val_rate': 0.2, 'test_rate': 0.2, 'data_col': 'traffic_flow', 'time_interval': 300, 'ext_cols': ['wind', 'temperature', 'precipitation', 'is_holiday', 'is_saturday', 'is_sunday', 'is_working_day']}
+
+====================================================================================================
+SUMMARY
+====================================================================================================
+PASS count: 194
+WARN count: 5
+FAIL count: 9
+FINAL RESULT: FAIL. Please inspect [FAIL] items above.

@@ -1,12 +1,57 @@
-/.vscode
-/visualized_data/*
-/libcity/tmp/*
-/libcity/__pycache__
-/libcity/*/__pycache__
-/libcity/data/dataset/__pycache__
-/.idea
-/libcity/log/*
-/libcity/model/*/__pycache__
-/libcity/data/dataset/*/__pycache__
-/libcity/cache/model_cache/*
-/libcity/cache/evaluate_cache/*
+# raw datasets
+raw_data/
+baseline_data/
+baseline_logs/
+baseline_log/
+baseline_official/
+baseline_ready/
+baseline_unified_separate/
+
+# libcity cache / training cache
+libcity/cache/
+
+# data and large files
+*.npy
+*.npz
+*.pkl
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.hdf5
+*.csv
+*.zip
+*.tar
+*.tar.gz
+*.gz
+*.rar
+*.7z
+
+# logs and outputs
+logs/
+log/
+result/
+results/
+outputs/
+runs/
+checkpoints/
+*.log
+nohup.out
+
+# backup / temporary files
+*.bak
+*.autoMSG
+*.tmp
+*.swp
+*.1
+*copy*.py
+
+# python cache
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# editor / system
+.vscode/
+.idea/
+.DS_Store

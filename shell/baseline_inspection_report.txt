@@ -1,0 +1,1013 @@
+==========================================================================================
+PDFORMER BASELINE INSPECTION REPORT
+==========================================================================================
+Root: /home/zhangqun/PDFormer
+Python: 3.9.7 (default, Sep 16 2021, 13:09:58) 
+[GCC 7.5.0]
+
+[Git status]
+M PeMS04.json
+ M PeMS07.json
+ M PeMS08.json
+ D libcity/cache/dataset_cache/dtw_CHIBike.npy
+ D libcity/cache/dataset_cache/dtw_NYCTaxi.npy
+ D libcity/cache/dataset_cache/dtw_PeMS07.npy
+ D libcity/cache/dataset_cache/dtw_PeMS08.npy
+ D libcity/cache/dataset_cache/dtw_T-Drive.npy
+ D libcity/cache/dataset_cache/pattern_keys_kshape_CHIBike_14_3_16_5.npy
+ D libcity/cache/dataset_cache/pattern_keys_kshape_NYCTaxi_14_3_16_5.npy
+ M libcity/cache/dataset_cache/pattern_keys_kshape_PeMS04_14_3_16_5.npy
+ D libcity/cache/dataset_cache/pattern_keys_kshape_PeMS07_14_3_16_5.npy
+ D libcity/cache/dataset_cache/pattern_keys_kshape_PeMS08_21_3_16_5.npy
+ D libcity/cache/dataset_cache/pattern_keys_kshape_T-Drive_14_3_16_5.npy
+ M libcity/config/model/traffic_state_pred/PDFormer.json
+ M libcity/model/traffic_flow_prediction/PDFormer.py
+ M libcity/utils/utils.py
+ M requirements.txt
+?? 1.py
+?? MadridCTX.json
+?? MadridCTX.npy
+?? MadridMTD.json
+?? MadridMTD.json_false
+?? MadridMTD.npy
+?? PeMS04.npy
+?? check_ext_alignment.py
+?? generate_pems_ext_from_dyna_v2.py
+?? inspect_pdformer_project.py
+?? libcity/cache/27467_true_true_true/
+?? libcity/cache/45792/
+?? libcity/cache/63068/
+?? libcity/cache/CTX/
+?? libcity/cache/dataset_cache/1/
+?? libcity/cache/dataset_cache/dtw_MadridCTX.npy
+?? libcity/cache/dataset_cache/dtw_MadridCTX_77777.npy
+?? libcity/cache/dataset_cache/dtw_MadridMTD_baseline.npy
+?? libcity/cache/dataset_cache/pattern_keys_kshape_MadridCTX_14_3_16_5.npy
+?? libcity/cache/dataset_cache/pattern_keys_kshape_MadridCTX_14_3_16_5_777777.npy
+?? libcity/cache/dataset_cache/pattern_keys_kshape_MadridMTD_14_3_16_5_baseline.npy
+?? libcity/cache/dataset_cache/pdformer_point_based_MadridCTX_12_12_0.6_1_0.2_standard_8_True_True_True_True_traffic_intensity.npz
+?? libcity/cache/dataset_cache/pdformer_point_based_MadridCTX_12_12_0.6_1_0.2_standard_8_True_True_True_True_traffic_intensity_77777777.npz
+?? libcity/cache/dataset_cache/pdformer_point_based_MadridMTD_12_12_0.6_1_0.2_standard_8_True_True_True_True_traffic_intensity_baseline.npz
+?? libcity/cache/dataset_cache/pdformer_point_based_PeMS04_12_12_0.6_1_0.2_standard_16_False_True_True_True_traffic_flow.npz
+?? libcity/cache/dataset_cache/pdformer_point_based_PeMS04_12_12_0.6_1_0.2_standard_16_True_True_True_True_traffic_flow.npz
+?? libcity/model/traffic_flow_prediction/PDFormer.py.1
+?? libcity/model/traffic_flow_prediction/PDFormer.py.bak
+?? libcity/model/traffic_flow_prediction/PDFormer_success.py
+?? "libcity/utils/utils (copy).py"
+?? raw_data/MadridCTX/
+?? raw_data/MadridMTD.bak/
+?? raw_data/MadridMTD/
+?? raw_data/PDForemer_data.zip
+?? raw_data/PDForemer_data/
+?? raw_data/PeMS04/
+?? raw_data/PeMS07/
+?? raw_data/PeMS08/
+?? raw_data/T-Drive/
+
+[Top-level files]
+.git	<DIR>
+.gitignore	269.00 B
+1.py	5.14 KB
+CHIBike.json	595.00 B
+LICENSE	1.04 KB
+MadridCTX.json	986.00 B
+MadridCTX.npy	351.69 KB
+MadridMTD.json	625.00 B
+MadridMTD.json_false	582.00 B
+MadridMTD.npy	351.69 KB
+NYCTaxi.json	548.00 B
+PeMS04.json	1.13 KB
+PeMS04.npy	368.29 KB
+PeMS07.json	1.13 KB
+PeMS08.json	1.13 KB
+T-Drive.json	569.00 B
+check_ext_alignment.py	12.65 KB
+framework.png	338.17 KB
+generate_pems_ext_from_dyna_v2.py	10.16 KB
+inspect_pdformer_project.py	10.10 KB
+libcity	<DIR>
+raw_data	<DIR>
+readme.md	5.47 KB
+requirements.txt	308.00 B
+run_model.py	2.52 KB
+
+[raw_data listing]
+MadridCTX	<DIR>
+MadridMTD	<DIR>
+MadridMTD.bak	<DIR>
+PDForemer_data	<DIR>
+PDForemer_data.zip	256.34 MB
+PeMS04	<DIR>
+PeMS07	<DIR>
+PeMS08	<DIR>
+T-Drive	<DIR>
+readme.md	662.00 B
+
+[Environment]
+torch 2.1.0+cu121
+cuda True
+cuda_device_count 1
+numpy 1.22.0
+pandas 1.1.5
+
+==========================================================================================
+LIBCITY MODEL FILES
+==========================================================================================
+libcity/model/__init__.py
+libcity/model/__pycache__: []
+libcity/model/abstract_model.py
+libcity/model/abstract_traffic_state_model.py
+libcity/model/loss.py
+libcity/model/traffic_flow_prediction: ['PDFormer.py', 'PDFormer_success.py', '__init__.py']
+
+==========================================================================================
+DATASET: PeMS04
+==========================================================================================
+
+[Root config]
+Config: /home/zhangqun/PDFormer/PeMS04.json
+  input_window: 12
+  output_window: 12
+  train_rate: 0.6
+  eval_rate: 0.2
+  batch_size: 16
+  max_epoch: 200
+  load_external: True
+  add_time_in_day: True
+  add_day_in_week: True
+  normal_external: False
+  ext_col: ['wind', 'temperature', 'precipitation', 'is_holiday', 'is_saturday', 'is_sunday', 'is_working_day']
+  feature_dim: 1
+  context_dim: 7
+  use_context_gate: True
+  context_fusion_type: late
+  context_hidden_dim: 32
+  late_context_alpha_start: 0.005
+  late_context_alpha_end: 0.05
+  use_structural_prior: False
+  structural_hops: 1
+  structural_alpha: 0.03
+  structural_dtw_topk: 20
+  structural_use_topo: True
+  structural_use_dtw: True
+  structural_use_self: True
+  Total config keys: 41
+
+[Root npy]
+File: /home/zhangqun/PDFormer/PeMS04.npy (368.29 KB)
+NPY shape: (307, 307)
+NPY dtype: float32
+
+[raw_data/PeMS04 listing]
+PeMS04.dyna	285.34 MB
+PeMS04.ext	789.85 KB
+PeMS04.geo	4.11 KB
+PeMS04.rel	7.32 KB
+config.json	801.00 B
+
+[Head: raw_data/PeMS04/PeMS04.geo]
+File: /home/zhangqun/PDFormer/raw_data/PeMS04/PeMS04.geo (4.11 KB)
+Columns: ['geo_id', 'type', 'coordinates']
+Head 5:
+ geo_id   type coordinates
+      0  Point          []
+      1  Point          []
+      2  Point          []
+      3  Point          []
+      4  Point          []
+
+[Head: raw_data/PeMS04/PeMS04.rel]
+File: /home/zhangqun/PDFormer/raw_data/PeMS04/PeMS04.rel (7.32 KB)
+Columns: ['rel_id', 'type', 'origin_id', 'destination_id', 'cost']
+Head 5:
+ rel_id type  origin_id  destination_id   cost
+      0  geo         73               5  352.6
+      1  geo          5             154  347.2
+      2  geo        154             263  392.9
+      3  geo        263              56  440.8
+      4  geo         56              96  374.6
+
+[Head: raw_data/PeMS04/PeMS04.dyna]
+File: /home/zhangqun/PDFormer/raw_data/PeMS04/PeMS04.dyna (285.34 MB)
+Columns: ['dyna_id', 'type', 'time', 'entity_id', 'traffic_flow', 'traffic_occupancy', 'traffic_speed']
+Head 5:
+ dyna_id   type                  time  entity_id  traffic_flow  traffic_occupancy  traffic_speed
+       0  state  2018-01-01T00:00:00Z          0          62.0             0.0077           67.9
+       1  state  2018-01-01T00:05:00Z          0          61.0             0.0074           67.3
+       2  state  2018-01-01T00:10:00Z          0          71.0             0.0093           68.4
+       3  state  2018-01-01T00:15:00Z          0          86.0             0.0112           67.8
+       4  state  2018-01-01T00:20:00Z          0         103.0             0.0144           67.4
+
+[Head: raw_data/PeMS04/PeMS04.ext]
+File: /home/zhangqun/PDFormer/raw_data/PeMS04/PeMS04.ext (789.85 KB)
+Columns: ['ext_id', 'time', 'wind', 'temperature', 'precipitation', 'is_holiday', 'is_saturday', 'is_sunday', 'is_working_day']
+Head 5:
+ ext_id                  time  wind  temperature  precipitation  is_holiday  is_saturday  is_sunday  is_working_day
+      0  2018-01-01T00:00:00Z   9.9         13.2            0.0           0            0          1               0
+      1  2018-01-01T00:05:00Z   9.9         13.2            0.0           0            0          1               0
+      2  2018-01-01T00:10:00Z   9.9         13.2            0.0           0            0          1               0
+      3  2018-01-01T00:15:00Z   9.9         13.2            0.0           0            0          1               0
+      4  2018-01-01T00:20:00Z   9.9         13.2            0.0           0            0          1               0
+
+[Head: raw_data/PeMS04/config.json]
+{
+  "geo": {
+    "including_types": [
+      "Point"
+    ],
+    "Point": {}
+  },
+  "rel": {
+    "including_types": [
+      "geo"
+    ],
+    "geo": {
+      "cost": "num"
+    }
+  },
+  "dyna": {
+    "including_types": [
+      "state"
+    ],
+    "state": {
+      "entity_id": "geo_id",
+      "traffic_flow": "num",
+      "traffic_occupancy": "num",
+      "traffic_speed": "num"
+    }
+  },
+  "info": {
+    "data_col": [
+      "traffic_flow"
+    ],
+    "weight_col": "cost",
+    "data_files": [
+      "PeMS04"
+    ],
+    "geo_file": "PeMS04",
+    "rel_file": "PeMS04",
+    "output_dim": 1,
+    "time_intervals": 300,
+    "init_weight_inf_or_zero": "zero",
+    "set_weight_link_or_dist": "link",
+    "calculate_weight_adj": false,
+    "weight_adj_epsilon": 0
+  }
+}
+
+[Basic count: raw_data/PeMS04/PeMS04.dyna]
+Columns: ['dyna_id', 'type', 'time', 'entity_id', 'traffic_flow', 'traffic_occupancy', 'traffic_speed']
+Rows: 5216544
+Unique time: 16992
+Sample time: ['2018-01-01T00:00:00Z', '2018-01-01T00:05:00Z', '2018-01-01T00:10:00Z', '2018-02-28T23:45:00Z', '2018-02-28T23:50:00Z', '2018-02-28T23:55:00Z']
+Unique entity_id: 307
+Sample entity_id: ['0', '1', '10', '100', '101']
+
+[Basic count: raw_data/PeMS04/PeMS04.ext]
+Columns: ['ext_id', 'time', 'wind', 'temperature', 'precipitation', 'is_holiday', 'is_saturday', 'is_sunday', 'is_working_day']
+Rows: 16992
+Unique time: 16992
+Sample time: ['2018-01-01T00:00:00Z', '2018-01-01T00:05:00Z', '2018-01-01T00:10:00Z', '2018-02-28T23:45:00Z', '2018-02-28T23:50:00Z', '2018-02-28T23:55:00Z']
+
+[Basic count: raw_data/PeMS04/PeMS04.geo]
+Columns: ['geo_id', 'type', 'coordinates']
+Rows: 307
+Unique geo_id: 307
+Sample geo_id: ['0', '1', '10', '100', '101']
+
+[Basic count: raw_data/PeMS04/PeMS04.rel]
+Columns: ['rel_id', 'type', 'origin_id', 'destination_id', 'cost']
+Rows: 340
+
+==========================================================================================
+DATASET: PeMS07
+==========================================================================================
+
+[Root config]
+Config: /home/zhangqun/PDFormer/PeMS07.json
+  input_window: 12
+  output_window: 12
+  train_rate: 0.6
+  eval_rate: 0.2
+  batch_size: 4
+  max_epoch: 200
+  load_external: True
+  add_time_in_day: True
+  add_day_in_week: True
+  normal_external: False
+  ext_col: ['wind', 'temperature', 'precipitation', 'is_holiday', 'is_saturday', 'is_sunday', 'is_working_day']
+  feature_dim: 1
+  context_dim: 7
+  use_context_gate: True
+  context_fusion_type: late
+  context_hidden_dim: 32
+  late_context_alpha_start: 0.005
+  late_context_alpha_end: 0.05
+  use_structural_prior: True
+  structural_hops: 1
+  structural_alpha: 0.03
+  structural_dtw_topk: 20
+  structural_use_topo: True
+  structural_use_dtw: True
+  structural_use_self: True
+  Total config keys: 41
+
+[Root npy]
+/home/zhangqun/PDFormer/PeMS07.npy not found
+
+[raw_data/PeMS07 listing]
+PeMS07.dyna	1.07 GB
+PeMS07.ext	1.29 MB
+PeMS07.geo	11.99 KB
+PeMS07.rel	20.32 KB
+config.json	737.00 B
+
+[Head: raw_data/PeMS07/PeMS07.geo]
+File: /home/zhangqun/PDFormer/raw_data/PeMS07/PeMS07.geo (11.99 KB)
+Columns: ['geo_id', 'type', 'coordinates']
+Head 5:
+ geo_id   type coordinates
+      0  Point          []
+      1  Point          []
+      2  Point          []
+      3  Point          []
+      4  Point          []
+
+[Head: raw_data/PeMS07/PeMS07.rel]
+File: /home/zhangqun/PDFormer/raw_data/PeMS07/PeMS07.rel (20.32 KB)
+Columns: ['rel_id', 'type', 'origin_id', 'destination_id', 'cost']
+Head 5:
+ rel_id type  origin_id  destination_id   cost
+      0  geo        721             445  0.790
+      1  geo        542             480  2.575
+      2  geo        770             702  0.926
+      3  geo         32             266  0.596
+      4  geo         34              56  0.628
+
+[Head: raw_data/PeMS07/PeMS07.dyna]
+File: /home/zhangqun/PDFormer/raw_data/PeMS07/PeMS07.dyna (1.07 GB)
+Columns: ['dyna_id', 'type', 'time', 'entity_id', 'traffic_flow']
+Head 5:
+ dyna_id   type                  time  entity_id  traffic_flow
+       0  state  2017-05-01T00:00:00Z          0         246.0
+       1  state  2017-05-01T00:05:00Z          0         249.0
+       2  state  2017-05-01T00:10:00Z          0         243.0
+       3  state  2017-05-01T00:15:00Z          0         232.0
+       4  state  2017-05-01T00:20:00Z          0         243.0
+
+[Head: raw_data/PeMS07/PeMS07.ext]
+File: /home/zhangqun/PDFormer/raw_data/PeMS07/PeMS07.ext (1.29 MB)
+Columns: ['ext_id', 'time', 'wind', 'temperature', 'precipitation', 'is_holiday', 'is_saturday', 'is_sunday', 'is_working_day']
+Head 5:
+ ext_id                  time  wind  temperature  precipitation  is_holiday  is_saturday  is_sunday  is_working_day
+      0  2017-05-01T00:00:00Z  16.8         26.8            0.0           0            0          1               0
+      1  2017-05-01T00:05:00Z  16.8         26.8            0.0           0            0          1               0
+      2  2017-05-01T00:10:00Z  16.8         26.8            0.0           0            0          1               0
+      3  2017-05-01T00:15:00Z  16.8         26.8            0.0           0            0          1               0
+      4  2017-05-01T00:20:00Z  16.8         26.8            0.0           0            0          1               0
+
+[Head: raw_data/PeMS07/config.json]
+{
+  "geo": {
+    "including_types": [
+      "Point"
+    ],
+    "Point": {}
+  },
+  "rel": {
+    "including_types": [
+      "geo"
+    ],
+    "geo": {
+      "cost": "num"
+    }
+  },
+  "dyna": {
+    "including_types": [
+      "state"
+    ],
+    "state": {
+      "entity_id": "geo_id",
+      "traffic_flow": "num"
+    }
+  },
+  "info": {
+    "data_col": [
+      "traffic_flow"
+    ],
+    "weight_col": "cost",
+    "data_files": [
+      "PeMS07"
+    ],
+    "geo_file": "PeMS07",
+    "rel_file": "PeMS07",
+    "output_dim": 1,
+    "time_intervals": 300,
+    "init_weight_inf_or_zero": "zero",
+    "set_weight_link_or_dist": "link",
+    "calculate_weight_adj": false,
+    "weight_adj_epsilon": 0.1
+  }
+}
+
+[Basic count: raw_data/PeMS07/PeMS07.dyna]
+Columns: ['dyna_id', 'type', 'time', 'entity_id', 'traffic_flow']
+Rows: 24921792
+Unique time: 28224
+Sample time: ['2017-05-01T00:00:00Z', '2017-05-01T00:05:00Z', '2017-05-01T00:10:00Z', '2017-08-06T23:45:00Z', '2017-08-06T23:50:00Z', '2017-08-06T23:55:00Z']
+Unique entity_id: 883
+Sample entity_id: ['0', '1', '10', '100', '101']
+
+[Basic count: raw_data/PeMS07/PeMS07.ext]
+Columns: ['ext_id', 'time', 'wind', 'temperature', 'precipitation', 'is_holiday', 'is_saturday', 'is_sunday', 'is_working_day']
+Rows: 28224
+Unique time: 28224
+Sample time: ['2017-05-01T00:00:00Z', '2017-05-01T00:05:00Z', '2017-05-01T00:10:00Z', '2017-08-06T23:45:00Z', '2017-08-06T23:50:00Z', '2017-08-06T23:55:00Z']
+
+[Basic count: raw_data/PeMS07/PeMS07.geo]
+Columns: ['geo_id', 'type', 'coordinates']
+Rows: 883
+Unique geo_id: 883
+Sample geo_id: ['0', '1', '10', '100', '101']
+
+[Basic count: raw_data/PeMS07/PeMS07.rel]
+Columns: ['rel_id', 'type', 'origin_id', 'destination_id', 'cost']
+Rows: 866
+
+==========================================================================================
+DATASET: PeMS08
+==========================================================================================
+
+[Root config]
+Config: /home/zhangqun/PDFormer/PeMS08.json
+  input_window: 12
+  output_window: 12
+  train_rate: 0.6
+  eval_rate: 0.2
+  batch_size: 16
+  max_epoch: 200
+  load_external: True
+  add_time_in_day: True
+  add_day_in_week: True
+  normal_external: False
+  ext_col: ['wind', 'temperature', 'precipitation', 'is_holiday', 'is_saturday', 'is_sunday', 'is_working_day']
+  feature_dim: 1
+  context_dim: 7
+  use_context_gate: True
+  context_fusion_type: late
+  context_hidden_dim: 32
+  late_context_alpha_start: 0.005
+  late_context_alpha_end: 0.05
+  use_structural_prior: True
+  structural_hops: 1
+  structural_alpha: 0.03
+  structural_dtw_topk: 20
+  structural_use_topo: True
+  structural_use_dtw: True
+  structural_use_self: True
+  Total config keys: 41
+
+[Root npy]
+/home/zhangqun/PDFormer/PeMS08.npy not found
+
+[raw_data/PeMS08 listing]
+PeMS08.dyna	165.10 MB
+PeMS08.ext	830.36 KB
+PeMS08.geo	2.24 KB
+PeMS08.rel	5.79 KB
+config.json	803.00 B
+
+[Head: raw_data/PeMS08/PeMS08.geo]
+File: /home/zhangqun/PDFormer/raw_data/PeMS08/PeMS08.geo (2.24 KB)
+Columns: ['geo_id', 'type', 'coordinates']
+Head 5:
+ geo_id   type coordinates
+      0  Point          []
+      1  Point          []
+      2  Point          []
+      3  Point          []
+      4  Point          []
+
+[Head: raw_data/PeMS08/PeMS08.rel]
+File: /home/zhangqun/PDFormer/raw_data/PeMS08/PeMS08.rel (5.79 KB)
+Columns: ['rel_id', 'type', 'origin_id', 'destination_id', 'cost']
+Head 5:
+ rel_id type  origin_id  destination_id   cost
+      0  geo          9             153  310.6
+      1  geo        153              62  330.9
+      2  geo         62             111  332.9
+      3  geo        111              11  324.2
+      4  geo         11              28  336.0
+
+[Head: raw_data/PeMS08/PeMS08.dyna]
+File: /home/zhangqun/PDFormer/raw_data/PeMS08/PeMS08.dyna (165.10 MB)
+Columns: ['dyna_id', 'type', 'time', 'entity_id', 'traffic_flow', 'traffic_occupancy', 'traffic_speed']
+Head 5:
+ dyna_id   type                  time  entity_id  traffic_flow  traffic_occupancy  traffic_speed
+       0  state  2016-07-01T00:00:00Z          0         133.0             0.0603           65.8
+       1  state  2016-07-01T00:05:00Z          0         114.0             0.0532           66.9
+       2  state  2016-07-01T00:10:00Z          0         140.0             0.0622           66.8
+       3  state  2016-07-01T00:15:00Z          0         106.0             0.0452           68.9
+       4  state  2016-07-01T00:20:00Z          0         117.0             0.0574           67.4
+
+[Head: raw_data/PeMS08/PeMS08.ext]
+File: /home/zhangqun/PDFormer/raw_data/PeMS08/PeMS08.ext (830.36 KB)
+Columns: ['ext_id', 'time', 'wind', 'temperature', 'precipitation', 'is_holiday', 'is_saturday', 'is_sunday', 'is_working_day']
+Head 5:
+ ext_id                  time  wind  temperature  precipitation  is_holiday  is_saturday  is_sunday  is_working_day
+      0  2016-07-01T00:00:00Z   9.2         33.5            0.0           0            0          0               1
+      1  2016-07-01T00:05:00Z   9.2         33.5            0.0           0            0          0               1
+      2  2016-07-01T00:10:00Z   9.2         33.5            0.0           0            0          0               1
+      3  2016-07-01T00:15:00Z   9.2         33.5            0.0           0            0          0               1
+      4  2016-07-01T00:20:00Z   9.2         33.5            0.0           0            0          0               1
+
+[Head: raw_data/PeMS08/config.json]
+{
+  "geo": {
+    "including_types": [
+      "Point"
+    ],
+    "Point": {}
+  },
+  "rel": {
+    "including_types": [
+      "geo"
+    ],
+    "geo": {
+      "cost": "num"
+    }
+  },
+  "dyna": {
+    "including_types": [
+      "state"
+    ],
+    "state": {
+      "entity_id": "geo_id",
+      "traffic_flow": "num",
+      "traffic_occupancy": "num",
+      "traffic_speed": "num"
+    }
+  },
+  "info": {
+    "data_col": [
+      "traffic_flow"
+    ],
+    "weight_col": "cost",
+    "data_files": [
+      "PeMS08"
+    ],
+    "geo_file": "PeMS08",
+    "rel_file": "PeMS08",
+    "output_dim": 1,
+    "time_intervals": 300,
+    "init_weight_inf_or_zero": "zero",
+    "set_weight_link_or_dist": "link",
+    "calculate_weight_adj": false,
+    "weight_adj_epsilon": 0.1
+  }
+}
+
+[Basic count: raw_data/PeMS08/PeMS08.dyna]
+Columns: ['dyna_id', 'type', 'time', 'entity_id', 'traffic_flow', 'traffic_occupancy', 'traffic_speed']
+Rows: 3035520
+Unique time: 17856
+Sample time: ['2016-07-01T00:00:00Z', '2016-07-01T00:05:00Z', '2016-07-01T00:10:00Z', '2016-08-31T23:45:00Z', '2016-08-31T23:50:00Z', '2016-08-31T23:55:00Z']
+Unique entity_id: 170
+Sample entity_id: ['0', '1', '10', '100', '101']
+
+[Basic count: raw_data/PeMS08/PeMS08.ext]
+Columns: ['ext_id', 'time', 'wind', 'temperature', 'precipitation', 'is_holiday', 'is_saturday', 'is_sunday', 'is_working_day']
+Rows: 17856
+Unique time: 17856
+Sample time: ['2016-07-01T00:00:00Z', '2016-07-01T00:05:00Z', '2016-07-01T00:10:00Z', '2016-08-31T23:45:00Z', '2016-08-31T23:50:00Z', '2016-08-31T23:55:00Z']
+
+[Basic count: raw_data/PeMS08/PeMS08.geo]
+Columns: ['geo_id', 'type', 'coordinates']
+Rows: 170
+Unique geo_id: 170
+Sample geo_id: ['0', '1', '10', '100', '101']
+
+[Basic count: raw_data/PeMS08/PeMS08.rel]
+Columns: ['rel_id', 'type', 'origin_id', 'destination_id', 'cost']
+Rows: 277
+
+==========================================================================================
+DATASET: MadridCTX
+==========================================================================================
+
+[Root config]
+Config: /home/zhangqun/PDFormer/MadridCTX.json
+  input_window: 12
+  output_window: 12
+  train_rate: 0.6
+  eval_rate: 0.2
+  batch_size: 8
+  max_epoch: 200
+  load_external: True
+  add_time_in_day: True
+  add_day_in_week: True
+  normal_external: False
+  feature_dim: 1
+  context_dim: 7
+  use_context_gate: False
+  context_fusion_type: late
+  context_hidden_dim: 32
+  late_context_alpha_start: 0.005
+  late_context_alpha_end: 0.05
+  use_structural_prior: True
+  structural_hops: 1
+  structural_alpha: 0.03
+  structural_dtw_topk: 20
+  structural_use_topo: True
+  structural_use_dtw: True
+  structural_use_self: True
+  Total config keys: 39
+
+[Root npy]
+File: /home/zhangqun/PDFormer/MadridCTX.npy (351.69 KB)
+NPY shape: (300, 300)
+NPY dtype: float32
+
+[raw_data/MadridCTX listing]
+MadridCTX.dyna	159.96 MB
+MadridCTX.ext	577.39 KB
+MadridCTX.geo	16.31 KB
+MadridCTX.rel	603.37 KB
+config.json	974.00 B
+covent.py	757.00 B
+
+[Head: raw_data/MadridCTX/MadridCTX.geo]
+File: /home/zhangqun/PDFormer/raw_data/MadridCTX/MadridCTX.geo (16.31 KB)
+Columns: ['geo_id', 'type', 'coordinates', 'sensor_id']
+Head 5:
+ geo_id   type                             coordinates  sensor_id
+      0  Point  [-3.71388213805252, 40.43901616364479]       3397
+      1  Point   [-3.6919879274058, 40.46542442021754]       3453
+      2  Point  [-3.66812541896716, 40.49393787237172]       3457
+      3  Point  [-3.64912239083255, 40.42828355461656]       3487
+      4  Point  [-3.67052187949737, 40.43100698682229]       3503
+
+[Head: raw_data/MadridCTX/MadridCTX.rel]
+File: /home/zhangqun/PDFormer/raw_data/MadridCTX/MadridCTX.rel (603.37 KB)
+Columns: ['rel_id', 'type', 'origin_id', 'destination_id', 'weight']
+Head 5:
+ rel_id type  origin_id  destination_id    weight
+      0  geo          0              12  0.032827
+      1  geo          0              15  0.123603
+      2  geo          0              19  0.018204
+      3  geo          0              20  0.131087
+      4  geo          0              23  0.895756
+
+[Head: raw_data/MadridCTX/MadridCTX.dyna]
+File: /home/zhangqun/PDFormer/raw_data/MadridCTX/MadridCTX.dyna (159.96 MB)
+Columns: ['dyna_id', 'type', 'time', 'entity_id', 'traffic_intensity']
+Head 5:
+ dyna_id   type                  time  entity_id  traffic_intensity
+       0  state  2022-06-01T00:00:00Z          0         192.500000
+       1  state  2022-06-01T01:00:00Z          0         112.500000
+       2  state  2022-06-01T02:00:00Z          0          74.500000
+       3  state  2022-06-01T03:00:00Z          0          62.333333
+       4  state  2022-06-01T04:00:00Z          0          80.750000
+
+[Head: raw_data/MadridCTX/MadridCTX.ext]
+File: /home/zhangqun/PDFormer/raw_data/MadridCTX/MadridCTX.ext (577.39 KB)
+Columns: ['ext_id', 'time', 'wind', 'temperature', 'precipitation', 'is_holiday', 'is_saturday', 'is_sunday', 'is_working_day']
+Head 5:
+ ext_id                  time  wind  temperature  precipitation  is_holiday  is_saturday  is_sunday  is_working_day
+      0  2022-06-01T00:00:00Z   0.9          9.5            0.0           0            0          0               1
+      1  2022-06-01T01:00:00Z   0.9          9.5            0.0           0            0          0               1
+      2  2022-06-01T02:00:00Z   0.9          9.5            0.0           0            0          0               1
+      3  2022-06-01T03:00:00Z   0.9          9.5            0.0           0            0          0               1
+      4  2022-06-01T04:00:00Z   0.9          9.5            0.0           0            0          0               1
+
+[Head: raw_data/MadridCTX/config.json]
+{
+  "geo": {
+    "including_types": [
+      "Point"
+    ],
+    "Point": {
+      "sensor_id": "other"
+    }
+  },
+  "rel": {
+    "including_types": [
+      "geo"
+    ],
+    "geo": {
+      "weight": "num"
+    }
+  },
+  "dyna": {
+    "including_types": [
+      "state"
+    ],
+    "state": {
+      "entity_id": "geo_id",
+      "traffic_intensity": "num"
+    }
+  },
+  "ext": {
+    "ext_id": "num",
+    "time": "time",
+    "wind": "num",
+    "temperature": "num",
+    "precipitation": "num",
+    "is_holiday": "num",
+    "is_saturday": "num",
+    "is_sunday": "num",
+    "is_working_day": "num"
+  },
+  "info": {
+    "geo_file": "MadridCTX",
+    "rel_file": "MadridCTX",
+    "data_files": [
+      "MadridCTX"
+    ],
+    "ext_file": "MadridCTX",
+    "data_col": [
+      "traffic_intensity"
+    ],
+    "ext_col": [
+      "wind",
+      "temperature",
+      "precipitation",
+      "is_holiday",
+      "is_saturday",
+      "is_sunday",
+      "is_working_day"
+    ],
+    "weight_col": "weight",
+    "output_dim": 1,
+    "time_intervals": 3600
+  }
+}
+
+[Basic count: raw_data/MadridCTX/MadridCTX.dyna]
+Columns: ['dyna_id', 'type', 'time', 'entity_id', 'traffic_intensity']
+Rows: 3729600
+Unique time: 12432
+Sample time: ['2022-06-01T00:00:00Z', '2022-06-01T01:00:00Z', '2022-06-01T02:00:00Z', '2023-10-31T21:00:00Z', '2023-10-31T22:00:00Z', '2023-10-31T23:00:00Z']
+Unique entity_id: 300
+Sample entity_id: ['0', '1', '10', '100', '101']
+
+[Basic count: raw_data/MadridCTX/MadridCTX.ext]
+Columns: ['ext_id', 'time', 'wind', 'temperature', 'precipitation', 'is_holiday', 'is_saturday', 'is_sunday', 'is_working_day']
+Rows: 12432
+Unique time: 12432
+Sample time: ['2022-06-01T00:00:00Z', '2022-06-01T01:00:00Z', '2022-06-01T02:00:00Z', '2023-10-31T21:00:00Z', '2023-10-31T22:00:00Z', '2023-10-31T23:00:00Z']
+
+[Basic count: raw_data/MadridCTX/MadridCTX.geo]
+Columns: ['geo_id', 'type', 'coordinates', 'sensor_id']
+Rows: 300
+Unique geo_id: 300
+Sample geo_id: ['0', '1', '10', '100', '101']
+
+[Basic count: raw_data/MadridCTX/MadridCTX.rel]
+Columns: ['rel_id', 'type', 'origin_id', 'destination_id', 'weight']
+Rows: 17106
+
+==========================================================================================
+DATASET: MadridMTD
+==========================================================================================
+
+[Root config]
+Config: /home/zhangqun/PDFormer/MadridMTD.json
+  input_window: 12
+  output_window: 12
+  train_rate: 0.6
+  eval_rate: 0.2
+  batch_size: 8
+  max_epoch: 200
+  load_external: True
+  add_time_in_day: True
+  add_day_in_week: True
+  normal_external: False
+  context_dim: 0
+  use_context_gate: False
+  Total config keys: 27
+
+[Root npy]
+File: /home/zhangqun/PDFormer/MadridMTD.npy (351.69 KB)
+NPY shape: (300, 300)
+NPY dtype: float32
+
+[raw_data/MadridMTD listing]
+MadridMTD.dyna	159.96 MB
+MadridMTD.ext	341.25 KB
+MadridMTD.ext.bak	528.22 KB
+MadridMTD.geo	16.31 KB
+MadridMTD.rel	603.37 KB
+config.json	686.00 B
+convert.py	394.00 B
+day_type_mapping.json	70.00 B
+
+[Head: raw_data/MadridMTD/MadridMTD.geo]
+File: /home/zhangqun/PDFormer/raw_data/MadridMTD/MadridMTD.geo (16.31 KB)
+Columns: ['geo_id', 'type', 'coordinates', 'sensor_id']
+Head 5:
+ geo_id   type                             coordinates  sensor_id
+      0  Point  [-3.71388213805252, 40.43901616364479]       3397
+      1  Point   [-3.6919879274058, 40.46542442021754]       3453
+      2  Point  [-3.66812541896716, 40.49393787237172]       3457
+      3  Point  [-3.64912239083255, 40.42828355461656]       3487
+      4  Point  [-3.67052187949737, 40.43100698682229]       3503
+
+[Head: raw_data/MadridMTD/MadridMTD.rel]
+File: /home/zhangqun/PDFormer/raw_data/MadridMTD/MadridMTD.rel (603.37 KB)
+Columns: ['rel_id', 'type', 'origin_id', 'destination_id', 'weight']
+Head 5:
+ rel_id type  origin_id  destination_id    weight
+      0  geo          0              12  0.032827
+      1  geo          0              15  0.123603
+      2  geo          0              19  0.018204
+      3  geo          0              20  0.131087
+      4  geo          0              23  0.895756
+
+[Head: raw_data/MadridMTD/MadridMTD.dyna]
+File: /home/zhangqun/PDFormer/raw_data/MadridMTD/MadridMTD.dyna (159.96 MB)
+Columns: ['dyna_id', 'type', 'time', 'entity_id', 'traffic_intensity']
+Head 5:
+ dyna_id   type                  time  entity_id  traffic_intensity
+       0  state  2022-06-01T00:00:00Z          0         192.500000
+       1  state  2022-06-01T01:00:00Z          0         112.500000
+       2  state  2022-06-01T02:00:00Z          0          74.500000
+       3  state  2022-06-01T03:00:00Z          0          62.333333
+       4  state  2022-06-01T04:00:00Z          0          80.750000
+
+[Head: raw_data/MadridMTD/MadridMTD.ext]
+File: /home/zhangqun/PDFormer/raw_data/MadridMTD/MadridMTD.ext (341.25 KB)
+Columns: ['ext_id', 'time', 'dummy_ext']
+Head 5:
+ ext_id                  time  dummy_ext
+      0  2022-06-01T00:00:00Z          0
+      1  2022-06-01T01:00:00Z          0
+      2  2022-06-01T02:00:00Z          0
+      3  2022-06-01T03:00:00Z          0
+      4  2022-06-01T04:00:00Z          0
+
+[Head: raw_data/MadridMTD/config.json]
+{
+  "geo": {
+    "including_types": [
+      "Point"
+    ],
+    "Point": {
+      "sensor_id": "other"
+    }
+  },
+  "rel": {
+    "including_types": [
+      "geo"
+    ],
+    "geo": {
+      "weight": "num"
+    }
+  },
+  "dyna": {
+    "including_types": [
+      "state"
+    ],
+    "state": {
+      "entity_id": "geo_id",
+      "traffic_intensity": "num"
+    }
+  },
+  "ext": {
+    "ext_id": "num",
+    "time": "time",
+    "dummy_ext": "num"
+  },
+  "info": {
+    "geo_file": "MadridMTD",
+    "rel_file": "MadridMTD",
+    "data_files": [
+      "MadridMTD"
+    ],
+    "ext_file": "MadridMTD",
+    "data_col": [
+      "traffic_intensity"
+    ],
+    "ext_col": [
+      "dummy_ext"
+    ],
+    "weight_col": "weight",
+    "output_dim": 1,
+    "time_intervals": 3600
+  }
+}
+
+[Basic count: raw_data/MadridMTD/MadridMTD.dyna]
+Columns: ['dyna_id', 'type', 'time', 'entity_id', 'traffic_intensity']
+Rows: 3729600
+Unique time: 12432
+Sample time: ['2022-06-01T00:00:00Z', '2022-06-01T01:00:00Z', '2022-06-01T02:00:00Z', '2023-10-31T21:00:00Z', '2023-10-31T22:00:00Z', '2023-10-31T23:00:00Z']
+Unique entity_id: 300
+Sample entity_id: ['0', '1', '10', '100', '101']
+
+[Basic count: raw_data/MadridMTD/MadridMTD.ext]
+Columns: ['ext_id', 'time', 'dummy_ext']
+Rows: 12432
+Unique time: 12432
+Sample time: ['2022-06-01T00:00:00Z', '2022-06-01T01:00:00Z', '2022-06-01T02:00:00Z', '2023-10-31T21:00:00Z', '2023-10-31T22:00:00Z', '2023-10-31T23:00:00Z']
+
+[Basic count: raw_data/MadridMTD/MadridMTD.geo]
+Columns: ['geo_id', 'type', 'coordinates', 'sensor_id']
+Rows: 300
+Unique geo_id: 300
+Sample geo_id: ['0', '1', '10', '100', '101']
+
+[Basic count: raw_data/MadridMTD/MadridMTD.rel]
+Columns: ['rel_id', 'type', 'origin_id', 'destination_id', 'weight']
+Rows: 17106
+
+==========================================================================================
+RECENT LOG FILES
+==========================================================================================
+libcity/log/63068-PDFormer-PeMS04-May-08-2026_14-45-03.log	62.57 KB
+--- tail ---
+[39mEpoch [178/200] (114023) train_loss: 31.6113, val_loss: 34.9095, lr: 0.000124, 37.76s[0m
+[39mepoch complete![0m
+[39mevaluating now![0m
+[39mEpoch [179/200] (114660) train_loss: 31.6176, val_loss: 35.1054, lr: 0.000122, 37.65s[0m
+[39mepoch complete![0m
+[39mevaluating now![0m
+[39mEpoch [180/200] (115297) train_loss: 31.5828, val_loss: 34.8757, lr: 0.000120, 37.68s[0m
+[39mepoch complete![0m
+[39mevaluating now![0m
+[39mEpoch [181/200] (115934) train_loss: 31.5684, val_loss: 34.9301, lr: 0.000118, 37.74s[0m
+[39mepoch complete![0m
+[39mevaluating now![0m
+[39mEpoch [182/200] (116571) train_loss: 31.5558, val_loss: 34.9884, lr: 0.000116, 37.66s[0m
+[39mepoch complete![0m
+[39mevaluating now![0m
+[39mEpoch [183/200] (117208) train_loss: 31.5490, val_loss: 34.9821, lr: 0.000114, 37.72s[0m
+[39mepoch complete![0m
+[39mevaluating now![0m
+[39mEpoch [184/200] (117845) train_loss: 31.5844, val_loss: 34.8900, lr: 0.000112, 37.70s[0m
+[39mepoch complete![0m
+[39mevaluating now![0m
+[39mEpoch [185/200] (118482) train_loss: 31.5567, val_loss: 34.9203, lr: 0.000111, 37.72s[0m
+[39mepoch complete![0m
+[39mevaluating now![0m
+[39mEpoch [186/200] (119119) train_loss: 31.5097, val_loss: 34.9060, lr: 0.000109, 37.70s[0m
+
+--- end tail ---
+libcity/log/45792-PDFormer-PeMS04-May-08-2026_11-13-46_true_false_false_basleline.log	64.01 KB
+--- tail ---
+[39mevaluating now![0m
+[39mEpoch [198/200] (126763) train_loss: 31.5391, val_loss: 34.9911, lr: 0.000100, 37.38s[0m
+[39mepoch complete![0m
+[39mevaluating now![0m
+[39mEpoch [199/200] (127400) train_loss: 31.5334, val_loss: 34.9722, lr: 0.000100, 37.40s[0m
+[39mTrained totally 200 epochs, average train time is 32.897s, average eval time is 4.491s[0m
+[39mLoaded model at 191[0m
+[39mSaved model at ./libcity/cache/45792/model_cache/PDFormer_PeMS04.m[0m
+[39mStart evaluating ...[0m
+[39mNote that you select the average mode to evaluate![0m
+[39mEvaluate result is saved at ./libcity/cache/45792/evaluate_cache/2026_05_08_13_20_10_PDFormer_PeMS04_average.csv[0m
+[39m
+          MAE  MAPE       RMSE  masked_MAE  masked_MAPE  masked_RMSE
+1   16.491573   inf  27.053217   16.620842     0.109759    26.976540
+2   16.756489   inf  27.571934   16.880638     0.111511    27.474936
+3   16.990236   inf  28.015556   17.111252     0.112903    27.903606
+4   17.187099   inf  28.383844   17.305563     0.114080    28.259472
+5   17.356756   inf  28.697449   17.473249     0.115095    28.562031
+6   17.506977   inf  28.970964   17.621403     0.116077    28.825705
+7   17.647415   inf  29.223034   17.760258     0.116996    29.069054
+8   17.777281   inf  29.455021   17.888475     0.117850    29.292572
+9   17.899065   inf  29.670687   18.008530     0.118670    29.499998
+10  18.014397   inf  29.871271   18.122097     0.119483    29.692202
+11  18.129074   inf  30.064255   18.235023     0.120350    29.876987
+12  18.251961   inf  30.263462   18.356091     0.121285    30.068241[0m
+
+--- end tail ---
+libcity/log/27467-PDFormer-PeMS04-May-07-2026_10-44-29_true_true_true.log	125.00 KB
+--- tail ---
+[39mevaluating now![0m
+[39mEpoch [198/200] (126763) train_loss: 31.8858, val_loss: 34.8015, lr: 0.000100, 39.49s[0m
+[39mepoch complete![0m
+[39mevaluating now![0m
+[39mEpoch [199/200] (127400) train_loss: 31.8665, val_loss: 34.8186, lr: 0.000100, 39.45s[0m
+[39mTrained totally 200 epochs, average train time is 34.170s, average eval time is 5.230s[0m
+[39mLoaded model at 190[0m
+[39mSaved model at ./libcity/cache/27467/model_cache/PDFormer_PeMS04.m[0m
+[39mStart evaluating ...[0m
+[39mNote that you select the average mode to evaluate![0m
+[39mEvaluate result is saved at ./libcity/cache/27467/evaluate_cache/2026_05_07_15_55_56_PDFormer_PeMS04_average.csv[0m
+[39m
+          MAE  MAPE       RMSE  masked_MAE  masked_MAPE  masked_RMSE
+1   16.556953   inf  27.075308   16.684752     0.111313    26.998978
+2   16.794418   inf  27.595362   16.918488     0.112749    27.498022
+3   17.004721   inf  28.011324   17.126322     0.113920    27.899584
+4   17.206255   inf  28.380753   17.324955     0.115251    28.258148
+5   17.366796   inf  28.687653   17.484262     0.116025    28.554760
+6   17.510815   inf  28.955421   17.626865     0.116836    28.812607
+7   17.646141   inf  29.194981   17.759617     0.117855    29.042885
+8   17.771271   inf  29.414934   17.881979     0.118831    29.253271
+9   17.892412   inf  29.622625   18.000837     0.119708    29.451815
+10  18.006781   inf  29.821184   18.113340     0.120413    29.640139
+11  18.119507   inf  30.013487   18.224287     0.121127    29.822533
+12  18.236504   inf  30.203440   18.339567     0.121918    30.003284[0m
+
+--- end tail ---

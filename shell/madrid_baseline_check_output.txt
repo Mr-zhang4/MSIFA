@@ -1,0 +1,388 @@
+MadridCTX baseline check output
+====================================================================================================
+
+ROOT = /home/zhangqun/PDFormer
+DATASET = MadridCTX
+
+####################################################################################################
+# Check existing MadridCTX data
+####################################################################################################
+[NPZ] /home/zhangqun/PDFormer/baseline_data/MadridCTX/data.npz
+  keys: ['data']
+  - data: shape=(12432, 300, 1), dtype=float32
+[NPY] /home/zhangqun/PDFormer/baseline_data/MadridCTX/adj.npy
+  shape=(300, 300), dtype=float32
+[NPY] /home/zhangqun/PDFormer/baseline_data/MadridCTX/ext.npy
+  shape=(12432, 7), dtype=float32
+[NPY] /home/zhangqun/PDFormer/baseline_ready/DCRNN_format/MadridCTX/data.npy
+  shape=(12432, 300, 1), dtype=float32
+[PKL] /home/zhangqun/PDFormer/baseline_ready/DCRNN_format/MadridCTX/adj_mx.pkl
+  type=<class 'tuple'>
+  tuple length=3
+  item[0]: list len=300, first=['0', '1', '2', '3', '4']
+  item[1]: dict len=300, first keys=['0', '1', '2', '3', '4']
+  item[2]: shape=(300, 300), dtype=float32
+[NPY] /home/zhangqun/PDFormer/baseline_ready/GraphWaveNet_format/MadridCTX/data.npy
+  shape=(12432, 300, 1), dtype=float32
+[PKL] /home/zhangqun/PDFormer/baseline_ready/GraphWaveNet_format/MadridCTX/adj_mx.pkl
+  type=<class 'tuple'>
+  tuple length=3
+  item[0]: list len=300, first=['0', '1', '2', '3', '4']
+  item[1]: dict len=300, first keys=['0', '1', '2', '3', '4']
+  item[2]: shape=(300, 300), dtype=float32
+[NPY] /home/zhangqun/PDFormer/baseline_ready/STGCN_format/MadridCTX/data.npy
+  shape=(12432, 300, 1), dtype=float32
+[NPY] /home/zhangqun/PDFormer/baseline_ready/STGCN_format/MadridCTX/adj_norm_sym.npy
+  shape=(300, 300), dtype=float32
+
+[META] /home/zhangqun/PDFormer/baseline_data/MadridCTX/meta.json
+{
+  "dataset": "MadridCTX",
+  "num_nodes": 300,
+  "num_timesteps": 12432,
+  "data_shape": [
+    12432,
+    300,
+    1
+  ],
+  "input_window": 12,
+  "output_window": 12,
+  "train_rate": 0.6,
+  "val_rate": 0.2,
+  "test_rate": 0.2,
+  "data_col": "traffic_intensity",
+  "time_interval": 3600,
+  "ext_cols": [
+    "wind",
+    "temperature",
+    "precipitation",
+    "is_holiday",
+    "is_saturday",
+    "is_sunday",
+    "is_working_day"
+  ]
+}
+
+####################################################################################################
+# Prepare MadridCTX official baseline data
+####################################################################################################
+[LOAD] /home/zhangqun/PDFormer/baseline_ready/DCRNN_format/MadridCTX/data.npy
+  data shape = (12432, 300, 1)
+[SAVED SPLITS] /home/zhangqun/PDFormer/baseline_official/DCRNN/data/MadridCTX
+  train x/y: (7436, 12, 300, 1) / (7436, 12, 300, 1)
+  val   x/y: (2463, 12, 300, 1) / (2463, 12, 300, 1)
+  test  x/y: (2464, 12, 300, 1) / (2464, 12, 300, 1)
+[COPIED] /home/zhangqun/PDFormer/baseline_ready/DCRNN_format/MadridCTX/adj_mx.pkl -> /home/zhangqun/PDFormer/baseline_official/DCRNN/data/sensor_graph/adj_mx.pkl
+[COPIED] /home/zhangqun/PDFormer/baseline_ready/DCRNN_format/MadridCTX/adj_mx.pkl -> /home/zhangqun/PDFormer/baseline_official/DCRNN/data/sensor_graph/adj_mx_MadridCTX.pkl
+[SAVED SPLITS] /home/zhangqun/PDFormer/baseline_official/Graph-WaveNet/data/MadridCTX
+  train x/y: (7436, 12, 300, 1) / (7436, 12, 300, 1)
+  val   x/y: (2463, 12, 300, 1) / (2463, 12, 300, 1)
+  test  x/y: (2464, 12, 300, 1) / (2464, 12, 300, 1)
+[COPIED] /home/zhangqun/PDFormer/baseline_ready/DCRNN_format/MadridCTX/adj_mx.pkl -> /home/zhangqun/PDFormer/baseline_official/Graph-WaveNet/data/sensor_graph/adj_mx.pkl
+[COPIED] /home/zhangqun/PDFormer/baseline_ready/DCRNN_format/MadridCTX/adj_mx.pkl -> /home/zhangqun/PDFormer/baseline_official/Graph-WaveNet/data/sensor_graph/adj_mx_MadridCTX.pkl
+[SAVED SPLITS] /home/zhangqun/PDFormer/baseline_official/MTGNN/data/MadridCTX
+  train x/y: (7436, 12, 300, 1) / (7436, 12, 300, 1)
+  val   x/y: (2463, 12, 300, 1) / (2463, 12, 300, 1)
+  test  x/y: (2464, 12, 300, 1) / (2464, 12, 300, 1)
+[SAVED SPLITS] /home/zhangqun/PDFormer/baseline_official/common_data/MadridCTX
+  train x/y: (7436, 12, 300, 1) / (7436, 12, 300, 1)
+  val   x/y: (2463, 12, 300, 1) / (2463, 12, 300, 1)
+  test  x/y: (2464, 12, 300, 1) / (2464, 12, 300, 1)
+
+####################################################################################################
+# Check official baseline repositories
+####################################################################################################
+/home/zhangqun/PDFormer/baseline_official/DCRNN: exists=True
+/home/zhangqun/PDFormer/baseline_official/STGCN_IJCAI-18: exists=True
+/home/zhangqun/PDFormer/baseline_official/Graph-WaveNet: exists=True
+/home/zhangqun/PDFormer/baseline_official/AGCRN: exists=True
+/home/zhangqun/PDFormer/baseline_official/MTGNN: exists=True
+/home/zhangqun/PDFormer/baseline_official/STID: exists=True
+/home/zhangqun/PDFormer/baseline/STAEformer: exists=True
+
+[Useful files]
+baseline_official/DCRNN/README.md
+baseline_official/DCRNN/dcrnn_train.py
+baseline_official/DCRNN/env.cpu.yml
+baseline_official/DCRNN/env.gpu.yml
+baseline_official/DCRNN/requirements.txt
+baseline_official/DCRNN/run_demo.py
+baseline_official/DCRNN/.git/config
+baseline_official/DCRNN/data/model/dcrnn_bay.yaml
+baseline_official/DCRNN/data/model/dcrnn_la.yaml
+baseline_official/DCRNN/data/model/dcrnn_test_config.yaml
+baseline_official/DCRNN/data/model/pretrained/METR-LA/config.yaml
+baseline_official/DCRNN/data/model/pretrained/METR-LA/models-2.7422-24375.data-00000-of-00001
+baseline_official/DCRNN/data/model/pretrained/METR-LA/models-2.7422-24375.index
+baseline_official/DCRNN/data/model/pretrained/PEMS-BAY/config.yaml
+baseline_official/DCRNN/data/model/pretrained/PEMS-BAY/events.out.tfevents.1547170277.kakarot
+baseline_official/DCRNN/data/model/pretrained/PEMS-BAY/models-1.6139-30780.data-00000-of-00001
+baseline_official/DCRNN/data/model/pretrained/PEMS-BAY/models-1.6139-30780.index
+baseline_official/DCRNN/data/MadridCTX/train.npz
+baseline_official/DCRNN/scripts/generate_training_data.py
+baseline_official/STGCN_IJCAI-18/README.md
+baseline_official/STGCN_IJCAI-18/main.py
+baseline_official/STGCN_IJCAI-18/.git/config
+baseline_official/STGCN_IJCAI-18/figures/PeMS_Train_Time.png
+baseline_official/STGCN_IJCAI-18/figures/PeMS_Train_Time_L.png
+baseline_official/STGCN_IJCAI-18/models/trainer.py
+baseline_official/Graph-WaveNet/README.md
+baseline_official/Graph-WaveNet/generate_training_data.py
+baseline_official/Graph-WaveNet/requirements.txt
+baseline_official/Graph-WaveNet/train.py
+baseline_official/Graph-WaveNet/.git/config
+baseline_official/Graph-WaveNet/data/MadridCTX/train.npz
+baseline_official/AGCRN/readme.md
+baseline_official/AGCRN/.git/config
+baseline_official/AGCRN/lib/TrainInits.py
+baseline_official/AGCRN/model/BasicTrainer.py
+baseline_official/AGCRN/model/Run.py
+baseline_official/MTGNN/README.md
+baseline_official/MTGNN/generate_training_data.py
+baseline_official/MTGNN/requirements.txt
+baseline_official/MTGNN/train_multi_step.py
+baseline_official/MTGNN/train_single_step.py
+baseline_official/MTGNN/trainer.py
+baseline_official/MTGNN/.git/config
+baseline_official/MTGNN/data/MadridCTX/train.npz
+baseline_official/STID/README.md
+baseline_official/STID/requirements.txt
+baseline_official/STID/.git/config
+baseline_official/STID/basicts/runners/__init__.py
+baseline_official/STID/basicts/runners/base_runner.py
+baseline_official/STID/basicts/runners/base_tsf_runner.py
+baseline_official/STID/basicts/runners/runner_zoo/no_bp_runner.py
+baseline_official/STID/basicts/runners/runner_zoo/simple_tsf_runner.py
+baseline_official/STID/experiments/train.py
+baseline_official/STID/figures/main_results.png
+baseline_official/STID/scripts/data_preparation/run.sh
+baseline_official/STID/scripts/data_preparation/CA/generate_training_data.py
+baseline_official/STID/scripts/data_preparation/ETTh1/generate_training_data.py
+baseline_official/STID/scripts/data_preparation/ETTh2/generate_training_data.py
+baseline_official/STID/scripts/data_preparation/ETTm1/generate_training_data.py
+baseline_official/STID/scripts/data_preparation/ETTm2/generate_training_data.py
+baseline_official/STID/scripts/data_preparation/Electricity/generate_training_data.py
+baseline_official/STID/scripts/data_preparation/ExchangeRate/generate_training_data.py
+baseline_official/STID/scripts/data_preparation/GBA/generate_training_data.py
+baseline_official/STID/scripts/data_preparation/GLA/generate_training_data.py
+baseline_official/STID/scripts/data_preparation/Illness/generate_training_data.py
+baseline_official/STID/scripts/data_preparation/METR-LA/generate_training_data.py
+baseline_official/STID/scripts/data_preparation/PEMS-BAY/generate_training_data.py
+baseline_official/STID/scripts/data_preparation/PEMS03/generate_training_data.py
+baseline_official/STID/scripts/data_preparation/PEMS04/generate_training_data.py
+baseline_official/STID/scripts/data_preparation/PEMS07/generate_training_data.py
+baseline_official/STID/scripts/data_preparation/PEMS08/generate_training_data.py
+baseline_official/STID/scripts/data_preparation/SD/generate_training_data.py
+baseline_official/STID/scripts/data_preparation/Traffic/generate_training_data.py
+baseline_official/STID/scripts/data_preparation/Weather/generate_training_data.py
+baseline_official/common_data/MadridCTX/train.npz
+baseline/STAEformer/README.md
+baseline/STAEformer/train.py
+baseline/STAEformer/.git/config
+baseline/STAEformer/.git/refs/heads/main
+baseline/STAEformer/.git/logs/refs/heads/main
+baseline/STAEformer/model/STAEformer.yaml
+baseline/STAEformer/model/STAEformer.yaml.bak
+baseline/STAEformer/model/train.py.bak
+baseline/STAEformer/model/train.py
+
+####################################################################################################
+# Check --help outputs
+####################################################################################################
+
+====================================================================================================
+[CMD] python train.py --help
+[CWD] /home/zhangqun/PDFormer/baseline/STAEformer
+====================================================================================================
+Traceback (most recent call last):
+  File "/home/zhangqun/PDFormer/baseline/STAEformer/train.py", line 10, in <module>
+    from torchinfo import summary
+ModuleNotFoundError: No module named 'torchinfo'
+
+[Return code] 1
+
+====================================================================================================
+[CMD] python train.py --help
+[CWD] /home/zhangqun/PDFormer/baseline_official/Graph-WaveNet
+====================================================================================================
+usage: train.py [-h] [--device DEVICE] [--data DATA] [--adjdata ADJDATA]
+                [--adjtype ADJTYPE] [--gcn_bool] [--aptonly] [--addaptadj]
+                [--randomadj] [--seq_length SEQ_LENGTH] [--nhid NHID]
+                [--in_dim IN_DIM] [--num_nodes NUM_NODES]
+                [--batch_size BATCH_SIZE] [--learning_rate LEARNING_RATE]
+                [--dropout DROPOUT] [--weight_decay WEIGHT_DECAY]
+                [--epochs EPOCHS] [--print_every PRINT_EVERY] [--save SAVE]
+                [--expid EXPID]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --device DEVICE
+  --data DATA           data path
+  --adjdata ADJDATA     adj data path
+  --adjtype ADJTYPE     adj type
+  --gcn_bool            whether to add graph convolution layer
+  --aptonly             whether only adaptive adj
+  --addaptadj           whether add adaptive adj
+  --randomadj           whether random initialize adaptive adj
+  --seq_length SEQ_LENGTH
+  --nhid NHID
+  --in_dim IN_DIM       inputs dimension
+  --num_nodes NUM_NODES
+                        number of nodes
+  --batch_size BATCH_SIZE
+                        batch size
+  --learning_rate LEARNING_RATE
+                        learning rate
+  --dropout DROPOUT     dropout rate
+  --weight_decay WEIGHT_DECAY
+                        weight decay rate
+  --epochs EPOCHS
+  --print_every PRINT_EVERY
+  --save SAVE           save path
+  --expid EXPID         experiment id
+
+[Return code] 0
+
+====================================================================================================
+[CMD] python dcrnn_train.py --help
+[CWD] /home/zhangqun/PDFormer/baseline_official/DCRNN
+====================================================================================================
+Traceback (most recent call last):
+  File "/home/zhangqun/PDFormer/baseline_official/DCRNN/dcrnn_train.py", line 6, in <module>
+    import tensorflow as tf
+ModuleNotFoundError: No module named 'tensorflow'
+
+[Return code] 1
+
+====================================================================================================
+[CMD] python train_multi_step.py --help
+[CWD] /home/zhangqun/PDFormer/baseline_official/MTGNN
+====================================================================================================
+usage: train_multi_step.py [-h] [--device DEVICE] [--data DATA]
+                           [--adj_data ADJ_DATA] [--gcn_true GCN_TRUE]
+                           [--buildA_true BUILDA_TRUE]
+                           [--load_static_feature LOAD_STATIC_FEATURE]
+                           [--cl CL] [--gcn_depth GCN_DEPTH]
+                           [--num_nodes NUM_NODES] [--dropout DROPOUT]
+                           [--subgraph_size SUBGRAPH_SIZE]
+                           [--node_dim NODE_DIM]
+                           [--dilation_exponential DILATION_EXPONENTIAL]
+                           [--conv_channels CONV_CHANNELS]
+                           [--residual_channels RESIDUAL_CHANNELS]
+                           [--skip_channels SKIP_CHANNELS]
+                           [--end_channels END_CHANNELS] [--in_dim IN_DIM]
+                           [--seq_in_len SEQ_IN_LEN]
+                           [--seq_out_len SEQ_OUT_LEN] [--layers LAYERS]
+                           [--batch_size BATCH_SIZE]
+                           [--learning_rate LEARNING_RATE]
+                           [--weight_decay WEIGHT_DECAY] [--clip CLIP]
+                           [--step_size1 STEP_SIZE1] [--step_size2 STEP_SIZE2]
+                           [--epochs EPOCHS] [--print_every PRINT_EVERY]
+                           [--seed SEED] [--save SAVE] [--expid EXPID]
+                           [--propalpha PROPALPHA] [--tanhalpha TANHALPHA]
+                           [--num_split NUM_SPLIT] [--runs RUNS]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --device DEVICE
+  --data DATA           data path
+  --adj_data ADJ_DATA   adj data path
+  --gcn_true GCN_TRUE   whether to add graph convolution layer
+  --buildA_true BUILDA_TRUE
+                        whether to construct adaptive adjacency matrix
+  --load_static_feature LOAD_STATIC_FEATURE
+                        whether to load static feature
+  --cl CL               whether to do curriculum learning
+  --gcn_depth GCN_DEPTH
+                        graph convolution depth
+  --num_nodes NUM_NODES
+                        number of nodes/variables
+  --dropout DROPOUT     dropout rate
+  --subgraph_size SUBGRAPH_SIZE
+                        k
+  --node_dim NODE_DIM   dim of nodes
+  --dilation_exponential DILATION_EXPONENTIAL
+                        dilation exponential
+  --conv_channels CONV_CHANNELS
+                        convolution channels
+  --residual_channels RESIDUAL_CHANNELS
+                        residual channels
+  --skip_channels SKIP_CHANNELS
+                        skip channels
+  --end_channels END_CHANNELS
+                        end channels
+  --in_dim IN_DIM       inputs dimension
+  --seq_in_len SEQ_IN_LEN
+                        input sequence length
+  --seq_out_len SEQ_OUT_LEN
+                        output sequence length
+  --layers LAYERS       number of layers
+  --batch_size BATCH_SIZE
+                        batch size
+  --learning_rate LEARNING_RATE
+                        learning rate
+  --weight_decay WEIGHT_DECAY
+                        weight decay rate
+  --clip CLIP           clip
+  --step_size1 STEP_SIZE1
+                        step_size
+  --step_size2 STEP_SIZE2
+                        step_size
+  --epochs EPOCHS
+  --print_every PRINT_EVERY
+  --seed SEED           random seed
+  --save SAVE           save path
+  --expid EXPID         experiment id
+  --propalpha PROPALPHA
+                        prop alpha
+  --tanhalpha TANHALPHA
+                        adj alpha
+  --num_split NUM_SPLIT
+                        number of splits for graphs
+  --runs RUNS           number of runs
+
+[Return code] 0
+
+====================================================================================================
+[CMD] python main.py --help
+[CWD] /home/zhangqun/PDFormer/baseline_official/STGCN_IJCAI-18
+====================================================================================================
+Traceback (most recent call last):
+  File "/home/zhangqun/PDFormer/baseline_official/STGCN_IJCAI-18/main.py", line 14, in <module>
+    import tensorflow as tf
+ModuleNotFoundError: No module named 'tensorflow'
+
+[Return code] 1
+
+====================================================================================================
+[CMD] python experiments/train.py --help
+[CWD] /home/zhangqun/PDFormer/baseline_official/STID
+====================================================================================================
+Traceback (most recent call last):
+  File "/home/zhangqun/PDFormer/baseline_official/STID/experiments/train.py", line 11, in <module>
+    import basicts
+  File "/home/zhangqun/PDFormer/baseline_official/STID/basicts/__init__.py", line 1, in <module>
+    from .launcher import launch_training, launch_evaluation
+  File "/home/zhangqun/PDFormer/baseline_official/STID/basicts/launcher.py", line 4, in <module>
+    import easytorch
+ModuleNotFoundError: No module named 'easytorch'
+
+[Return code] 1
+
+====================================================================================================
+[CMD] python model/Run.py --help
+[CWD] /home/zhangqun/PDFormer/baseline_official/AGCRN
+====================================================================================================
+/home/zhangqun/PDFormer/baseline_official/AGCRN
+Traceback (most recent call last):
+  File "/home/zhangqun/PDFormer/baseline_official/AGCRN/model/Run.py", line 53, in <module>
+    args.add_argument('--val_ratio', default=config['data']['val_ratio'], type=float)
+  File "/home/zhangqun/anaconda3/envs/PDFormer/lib/python3.9/configparser.py", line 963, in __getitem__
+    raise KeyError(key)
+KeyError: 'data'
+
+[Return code] 1
+
+====================================================================================================
+DONE. Full output saved to: /home/zhangqun/PDFormer/madrid_baseline_check_output.txt
+====================================================================================================
